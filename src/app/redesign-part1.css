@@ -1,0 +1,40 @@
+/* Part 1 Editorial Redesign — Shared Foundation */
+
+.p1-container {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 6vw, 1360px);
+  margin-inline: auto;
+}
+
+.p1-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.p1-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.p1-eyebrow--on-cream {
+  color: var(--color-espresso);
+}
+
+.p1-eyebrow--on-dark {
+  color: var(--color-gold);
+}
+
+@media (max-width: 720px) {
+  .p1-container {
+    width: calc(100% - 2rem);
+  }
+}

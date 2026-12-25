@@ -1,39 +1,33 @@
 @import "tailwindcss";
-@import "./hero.css";
+@import "./redesign-part1.css";
 @import "./phase3.css";
 @import "./phase4.css";
 @import "./case-study.css";
 
 :root {
   color-scheme: light;
-  --bg-canvas: #eae9e5;
-  --bg-surface: #e2e0da;
-  --text-primary: #111111;
-  --text-secondary: #555555;
-  --accent-olive: #687565;
-  --border-soft: rgba(17, 17, 17, 0.12);
-  /* Legacy token aliases preserved for compatibility */
-  --bg-obsidian: #eae9e5;
-  --bg-midnight: #e2e0da;
-  --accent-crimson: #687565;
-  --glow-crimson: #687565;
-  --accent-gold: #687565;
-  --accent-gold-bright: #111111;
-  --text-ivory: #111111;
-  --text-muted: #555555;
-  --border-subtle: rgba(17, 17, 17, 0.12);
+  --color-cream: #f0e8d8;
+  --color-ivory: #f7f3ec;
+  --color-espresso: #3b2921;
+  --color-brown: #4a3026;
+  --color-obsidian: #100e0d;
+  --color-charcoal: #24211f;
+  --color-gold: #b99a62;
+  --color-taupe: #c7b8a5;
+  --color-espresso-muted: rgb(59 41 33 / 78%);
+  --border-gold-hairline: rgb(185 154 98 / 45%);
+  --border-taupe-hairline: rgb(199 184 165 / 24%);
 }
 
 @theme inline {
-  --color-obsidian: var(--bg-canvas);
-  --color-midnight: var(--bg-surface);
-  --color-crimson: var(--accent-olive);
-  --color-crimson-glow: var(--accent-olive);
-  --color-gold: var(--accent-olive);
-  --color-gold-bright: var(--text-primary);
-  --color-ivory: var(--text-primary);
-  --color-muted: var(--text-secondary);
-  --color-border-subtle: var(--border-soft);
+  --color-cream: var(--color-cream);
+  --color-ivory: var(--color-ivory);
+  --color-espresso: var(--color-espresso);
+  --color-brown: var(--color-brown);
+  --color-obsidian: var(--color-obsidian);
+  --color-charcoal: var(--color-charcoal);
+  --color-gold: var(--color-gold);
+  --color-taupe: var(--color-taupe);
   --font-display: var(--font-anton), Impact, sans-serif;
   --font-editorial: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-manrope), Arial, sans-serif;
@@ -49,7 +43,7 @@
 
 html {
   min-width: 320px;
-  background: var(--bg-canvas);
+  background: var(--color-cream);
   scroll-behavior: smooth;
 }
 
@@ -57,21 +51,22 @@ body {
   min-height: 100svh;
   margin: 0;
   overflow-x: clip;
-  background: var(--bg-canvas);
-  color: var(--text-primary);
+  background: var(--color-cream);
+  color: var(--color-espresso);
   font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 16px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--text-primary);
-  color: var(--bg-canvas);
+  background: var(--color-espresso);
+  color: var(--color-ivory);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-olive);
+  outline: 2px solid var(--color-gold);
   outline-offset: 3px;
 }
 
@@ -81,10 +76,10 @@ body {
   top: -100px;
   left: 1rem;
   padding: 0.65rem 1.2rem;
-  border: 1px solid #d4af37;
+  border: 1px solid var(--color-gold);
   border-radius: 9999px;
-  background: #111111;
-  color: #ffffff;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
   font-family: var(--font-manrope), Arial, sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
@@ -94,42 +89,6 @@ body {
 
 .skip-link:focus {
   top: 1rem;
-}
-
-.foundation-screen {
-  display: grid;
-  min-height: 100vh;
-  align-content: center;
-  justify-items: start;
-  gap: 1rem;
-  padding: clamp(2rem, 8vw, 8rem);
-  background:
-    radial-gradient(ellipse at 82% 18%, rgb(110 19 40 / 20%), transparent 34rem),
-    var(--bg-obsidian);
-}
-
-.foundation-screen h1 {
-  max-width: 16ch;
-  margin: 0;
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: clamp(3rem, 8vw, 6.5rem);
-  font-weight: 600;
-  line-height: 0.98;
-}
-
-.foundation-screen p {
-  max-width: 58ch;
-  margin: 0;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-
-.foundation-screen .foundation-screen__eyebrow {
-  color: var(--accent-gold-bright);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
