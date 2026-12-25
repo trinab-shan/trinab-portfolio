@@ -188,7 +188,7 @@
   position: absolute;
   z-index: 1;
   right: 0;
-  bottom: clamp(1rem, 3vh, 2.25rem);
+  bottom: 0.35rem;
   left: 0;
   overflow: clip;
   padding-inline: clamp(1rem, 5vw, 5rem);
@@ -208,10 +208,10 @@
   display: inline-block;
   color: var(--color-espresso);
   font-family: var(--font-anton), Impact, sans-serif;
-  font-size: clamp(3.4rem, 11.4vw, 10.6rem);
+  font-size: clamp(3.2rem, 9.6vw, 8.8rem);
   font-weight: 400;
   letter-spacing: 0.02em;
-  line-height: 0.9;
+  line-height: 0.88;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -253,7 +253,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  padding-bottom: clamp(1.5rem, 4vh, 2.75rem);
+  padding-bottom: clamp(8.5rem, 13.5vw, 11.2rem);
 }
 
 .p1-hero__social a {
@@ -281,8 +281,8 @@
   grid-row: 2;
   justify-self: end;
   align-self: end;
-  max-width: 38ch;
-  padding-bottom: clamp(1.5rem, 4vh, 2.75rem);
+  max-width: 36ch;
+  padding-bottom: clamp(8.5rem, 13.5vw, 11.2rem);
   text-align: right;
 }
 
