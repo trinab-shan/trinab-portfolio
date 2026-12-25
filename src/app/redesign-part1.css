@@ -253,7 +253,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  padding-bottom: clamp(8.5rem, 13.5vw, 11.2rem);
+  padding-bottom: clamp(9.8rem, 11.8vw, 12.2rem);
 }
 
 .p1-hero__social a {
@@ -282,7 +282,7 @@
   justify-self: end;
   align-self: end;
   max-width: 36ch;
-  padding-bottom: clamp(8.5rem, 13.5vw, 11.2rem);
+  padding-bottom: clamp(9.8rem, 11.8vw, 12.2rem);
   text-align: right;
 }
 
@@ -433,19 +433,33 @@
 /* Tablet & Mobile Responsive Stack */
 
 @media (max-width: 1050px) {
+  .p1-nav {
+    width: calc(100% - 2.5rem);
+    gap: 0.75rem;
+  }
+
   .p1-nav__desktop {
-    gap: 1.25rem;
+    gap: 0.85rem;
   }
 
   .p1-nav__links {
-    gap: 0.95rem;
+    gap: 0.65rem;
+  }
+
+  .p1-nav__actions {
+    gap: 0.65rem;
   }
 
   .p1-nav__brand,
   .p1-nav__link,
   .p1-nav__resume,
   .p1-nav__contact {
-    font-size: 0.72rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .p1-nav__contact {
+    padding: 0.36rem 0.72rem;
   }
 
   .p1-hero {
