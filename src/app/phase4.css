@@ -1,0 +1,848 @@
+/* Phase 4 — Capabilities, Certificate Vault, About & Contact/Footer */
+
+.phase4-container {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 6vw, 1480px);
+  margin-inline: auto;
+}
+
+.phase4-eyebrow {
+  display: inline-block;
+  color: #d4af37;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.phase4-eyebrow--cream {
+  color: #8c6d1f;
+}
+
+.phase4-header {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: end;
+  gap: 1.5rem 3.5rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.phase4-title {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.phase4-title--light {
+  color: #ffffff;
+}
+
+.phase4-intro {
+  margin: 0;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(0.94rem, 1.08vw, 1.03rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.phase4-intro--light {
+  color: #c2bdb2;
+}
+
+/* 1. Capabilities Section */
+
+.capabilities-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(4rem, 6.5vw, 6rem);
+  scroll-margin-top: 84px;
+  background: #0c0c0f;
+  color: #f5f2eb;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+}
+
+.capabilities-section__atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 45% at 15% 25%, rgb(212 175 55 / 9%), transparent 70%),
+    radial-gradient(ellipse 52% 48% at 85% 78%, rgb(158 123 34 / 10%), transparent 72%);
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.capability-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 2.6vw, 2.2rem);
+  border: 1px solid rgb(212 175 55 / 22%);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 65% 65% at 100% 0%, rgb(212 175 55 / 9%), transparent 60%),
+    rgb(22 22 26 / 68%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    0 18px 44px rgb(0 0 0 / 38%);
+  transition:
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.capability-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(212 175 55 / 50%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 16%),
+    0 24px 55px rgb(0 0 0 / 52%);
+}
+
+.capability-card__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.capability-card__index {
+  color: #f2c96b;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.capability-card__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(212 175 55 / 38%), rgb(255 255 255 / 6%));
+}
+
+.capability-card__title {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.capability-card__summary {
+  margin: 0;
+  color: #c8c3b8;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.capability-card__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capability-card__skills li {
+  padding: 0.32rem 0.78rem;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 5%);
+  color: #ece8de;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.capability-card__projects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 9%);
+}
+
+.capability-card__projects-label {
+  color: #9e998e;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.capability-card__project-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.capability-project-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border: 1px solid rgb(212 175 55 / 26%);
+  border-radius: 9999px;
+  background: rgb(212 175 55 / 8%);
+  color: #f5f2eb;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.capability-project-ref span {
+  color: #f2c96b;
+  font-weight: 800;
+}
+
+.capability-project-ref:hover {
+  border-color: rgb(212 175 55 / 62%);
+  background: rgb(212 175 55 / 18%);
+}
+
+/* 2. Achievements & Certificate Vault */
+
+.vault-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(4.25rem, 7vw, 6.5rem);
+  scroll-margin-top: 84px;
+  background: #0a0a0c;
+  color: #f5f2eb;
+  border-top: 1px solid rgb(212 175 55 / 18%);
+}
+
+.vault-section__atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 45% at 50% 18%, rgb(212 175 55 / 11%), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 80% 85%, rgb(158 123 34 / 9%), transparent 72%);
+}
+
+.vault-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0 0 clamp(2rem, 3.5vw, 2.75rem);
+  padding: 0;
+  list-style: none;
+}
+
+.vault-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgb(212 175 55 / 26%);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgb(34 26 17 / 66%), rgb(18 15 12 / 78%));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.vault-summary-item__index {
+  color: #f2c96b;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.vault-summary-item__title {
+  color: #ffffff;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.vault-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(212 175 55 / 26%);
+  border-radius: 18px;
+  background: rgb(20 20 23 / 74%);
+  color: #f5f2eb;
+  text-align: left;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 42%);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(212 175 55 / 58%);
+  box-shadow:
+    0 24px 54px rgb(0 0 0 / 60%),
+    0 0 28px rgb(212 175 55 / 12%);
+}
+
+.cert-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #121215;
+}
+
+.cert-card__img {
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.cert-card:hover .cert-card__img {
+  transform: scale(1.03);
+}
+
+.cert-card__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 50%, rgb(10 10 12 / 65%) 100%);
+}
+
+.cert-card__zoom {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgb(212 175 55 / 45%);
+  border-radius: 9999px;
+  background: rgb(14 14 16 / 78%);
+  color: #f2c96b;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.cert-card__body {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.cert-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cert-card__org {
+  color: #d4af37;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cert-card__year {
+  color: #b4afa3;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.cert-card__title {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Certificate Modal / Lightbox */
+
+.cert-modal {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: rgb(6 6 8 / 86%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.cert-modal__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1060px);
+  max-height: 90svh;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid rgb(212 175 55 / 42%);
+  border-radius: 20px;
+  background: #121215;
+  box-shadow: 0 32px 80px rgb(0 0 0 / 78%);
+}
+
+.cert-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.cert-modal__org {
+  display: block;
+  color: #d4af37;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cert-modal__title {
+  margin: 0.25rem 0 0;
+  color: #ffffff;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-weight: 800;
+}
+
+.cert-modal__close {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 8%);
+  color: #ffffff;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.cert-modal__close:hover {
+  border-color: rgb(212 175 55 / 65%);
+  background: rgb(212 175 55 / 16%);
+  color: #f2c96b;
+}
+
+.cert-modal__frame {
+  position: relative;
+  width: 100%;
+  height: min(68svh, 660px);
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #09090b;
+}
+
+.cert-modal__img {
+  object-fit: contain;
+}
+
+/* 3. About Section (Cream Stone Texture Contrast) */
+
+.about-section {
+  padding-block: clamp(4.5rem, 7.5vw, 6.75rem);
+  scroll-margin-top: 84px;
+  border-top: 1px solid rgb(17 17 17 / 14%);
+}
+
+.about-container {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.25rem);
+}
+
+.about-header {
+  max-width: 960px;
+}
+
+.about-title {
+  margin: 0.6rem 0 0;
+  color: #111111;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  align-items: start;
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+}
+
+.about-narrative {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.about-narrative p {
+  margin: 0;
+  color: #2b2924;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(0.96rem, 1.08vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.72;
+}
+
+.about-lead {
+  color: #111111 !important;
+  font-size: clamp(1.08rem, 1.3vw, 1.25rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.55 !important;
+}
+
+.about-panel {
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  border: 1px solid rgb(212 175 55 / 34%);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 65% 65% at 100% 0%, rgb(212 175 55 / 14%), transparent 65%),
+    linear-gradient(155deg, #1b1712 0%, #101012 100%);
+  color: #f5f2eb;
+  box-shadow: 0 22px 50px rgb(17 17 17 / 16%);
+}
+
+.about-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(212 175 55 / 22%);
+}
+
+.about-panel__eyebrow {
+  color: #f2c96b;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-panel__badge {
+  padding: 0.28rem 0.72rem;
+  border: 1px solid rgb(212 175 55 / 40%);
+  border-radius: 9999px;
+  background: rgb(212 175 55 / 12%);
+  color: #f2c96b;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.about-panel__list {
+  display: grid;
+  gap: 0.95rem;
+  margin: 1.15rem 0 0;
+}
+
+.about-panel__row {
+  display: grid;
+  gap: 0.2rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+
+.about-panel__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.about-panel__row dt {
+  color: #c29b38;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-panel__row dd {
+  margin: 0;
+  color: #f5f2eb;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* 4. Contact & Footer */
+
+.contact-footer-wrap {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #08080a;
+  color: #f5f2eb;
+  border-top: 1px solid rgb(212 175 55 / 22%);
+}
+
+.contact-section {
+  position: relative;
+  padding-block: clamp(4.25rem, 7vw, 6.25rem);
+  scroll-margin-top: 84px;
+}
+
+.contact-section__atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 55% at 50% 48%, rgb(212 175 55 / 11%), transparent 72%);
+}
+
+.contact-card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  border: 1px solid rgb(212 175 55 / 26%);
+  border-radius: 24px;
+  background: rgb(20 20 24 / 72%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    0 24px 60px rgb(0 0 0 / 50%);
+}
+
+.contact-card__title {
+  margin: 0.55rem 0 0;
+  color: #ffffff;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.contact-card__intro {
+  margin: 1rem 0 0;
+  color: #c2bdb2;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.contact-card__actions {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.contact-email-row,
+.contact-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.25rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 6%);
+  color: #ffffff;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.contact-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgb(212 175 55 / 60%);
+  background: rgb(212 175 55 / 14%);
+  color: #f2c96b;
+}
+
+.contact-btn--primary {
+  border-color: rgb(212 175 55 / 45%);
+  background: rgb(212 175 55 / 14%);
+}
+
+.contact-btn--gold {
+  border-color: rgb(212 175 55 / 38%);
+  color: #f2c96b;
+}
+
+.contact-btn--copied {
+  border-color: #d4af37;
+  background: #d4af37;
+  color: #111111;
+}
+
+.contact-btn--copied:hover {
+  background: #f2c96b;
+  color: #111111;
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding-block: 1.75rem 2.25rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.site-footer__copyright {
+  color: #ffffff;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.site-footer__role {
+  color: #a6a196;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.35rem;
+}
+
+.site-footer__nav a {
+  color: #d4d0c6;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.site-footer__nav a:hover {
+  color: #f2c96b;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .phase4-header,
+  .about-grid,
+  .contact-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .vault-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vault-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .phase4-container {
+    width: calc(100% - 2rem);
+  }
+
+  .capabilities-section,
+  .vault-section,
+  .about-section,
+  .contact-section {
+    scroll-margin-top: 68px;
+  }
+
+  .capabilities-grid,
+  .vault-summary-strip,
+  .vault-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cert-modal__frame {
+    height: 54svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capability-card,
+  .capability-project-ref,
+  .cert-card,
+  .cert-card__img,
+  .cert-modal__close,
+  .contact-btn,
+  .site-footer__nav a {
+    transition: none;
+  }
+}
