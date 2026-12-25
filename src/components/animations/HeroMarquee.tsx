@@ -1,93 +1,53 @@
 "use client";
 
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 
-import { profile } from "@/data/profile";
-
-const MARQUEE_PHRASE = "TRINAB SHAN S —";
-const PHRASE_REPEATS = [0, 1, 2, 3] as const;
-
-function MarqueeTrack() {
-  return (
-    <div className="hero-marquee__track" data-marquee-track>
-      {[0, 1].map((groupIndex) => (
-        <div className="hero-marquee__group" key={groupIndex}>
-          {PHRASE_REPEATS.map((itemIndex) => (
-            <span key={itemIndex}>{MARQUEE_PHRASE}</span>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
+gsap.registerPlugin(ScrollTrigger);
 
 export function HeroMarquee() {
-  const root = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const rootElement = root.current;
+    const rootElement = rootRef.current;
     if (!rootElement) return;
 
-    const tracks = gsap.utils.toArray<HTMLElement>("[data-marquee-track]", rootElement);
-    if (tracks.length !== 2) return;
+    const nameLayers = gsap.utils.toArray<HTMLElement>("[data-hero-name-drift]", rootElement);
+    if (nameLayers.length === 0) return;
 
-    const context = gsap.context(() => undefined, rootElement);
     const media = gsap.matchMedia(rootElement);
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const motion = gsap.to(tracks, {
-        xPercent: -50,
-        duration: 58,
+      const isMobile = window.matchMedia("(max-width: 720px)").matches;
+      const driftVw = isMobile ? -2 : -4;
+
+      const tween = gsap.to(nameLayers, {
+        x: () => `${(window.innerWidth * driftVw) / 100}px`,
         ease: "none",
-        repeat: -1,
+        scrollTrigger: {
+          trigger: ".p1-hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+        },
       });
 
-      const setTimeScale = gsap.quickTo(motion, "timeScale", {
-        duration: 0.75,
-        ease: "power2.out",
-      });
-
-      let lastScrollY = window.scrollY;
-      let resetCall: gsap.core.Tween | undefined;
-
-      const handleScroll = () => {
-        const currentScrollY = window.scrollY;
-        const scrollDelta = Math.abs(currentScrollY - lastScrollY);
-        lastScrollY = currentScrollY;
-        setTimeScale(gsap.utils.clamp(1, 1.18, 1 + scrollDelta / 260));
-        resetCall?.kill();
-        resetCall = gsap.delayedCall(0.16, () => setTimeScale(1));
-      };
-
-      window.addEventListener("scroll", handleScroll, { passive: true });
       return () => {
-        window.removeEventListener("scroll", handleScroll);
-        resetCall?.kill();
-        motion.kill();
-        setTimeScale.tween.kill();
+        tween.scrollTrigger?.kill();
+        tween.kill();
       };
     });
 
     return () => {
       media.revert();
-      context.revert();
     };
   }, []);
 
   return (
-    <div
-      ref={root}
-      className="hero-marquee-system"
-      aria-hidden="true"
-      style={{ "--portrait-mask": `url("${profile.portrait}")` } as React.CSSProperties}
-    >
-      <div className="hero-marquee hero-marquee--background">
-        <MarqueeTrack />
-      </div>
-      <div className="hero-marquee__portrait-mask">
-        <div className="hero-marquee hero-marquee--foreground">
-          <MarqueeTrack />
-        </div>
+    <div ref={rootRef} className="p1-hero-name-wrap" aria-hidden="true">
+      <div className="p1-hero-name p1-hero-name--back" data-hero-name-drift>
+        <span>TRINAB SHAN S</span>
       </div>
     </div>
   );
