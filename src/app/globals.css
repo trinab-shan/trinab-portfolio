@@ -4,11 +4,13 @@
 @import "./phase4.css";
 @import "./case-study.css";
 @import "./magazine.css";
+@import "./polish.css";
 
 :root {
   color-scheme: light;
   --bg-canvas: #e4e0d7;
   --bg-surface: #f0ece4;
+  --bg-coffee: #1c1410;
   --text-primary: #171614;
   --text-secondary: #51493d;
   --text-bronze: #5b431b;
@@ -25,7 +27,6 @@
   --text-muted: #51493d;
   --border-subtle: rgba(23, 22, 20, 0.16);
 }
-
 @theme inline {
   --color-obsidian: var(--bg-canvas);
   --color-midnight: var(--bg-surface);

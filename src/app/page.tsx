@@ -1,5 +1,6 @@
 import { AboutSection } from "@/components/sections/AboutSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
+import { CoffeeChapter } from "@/components/sections/CoffeeChapter";
 import { CertificateVault } from "@/components/sections/CertificateVault";
 import { ContactFooter } from "@/components/sections/ContactFooter";
 import { EngineeringFocus } from "@/components/sections/EngineeringFocus";
@@ -14,11 +15,15 @@ export default function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <AboutSection />
-        <ProjectsShowcase />
-        <CapabilitiesSection />
+        <CoffeeChapter className="coffee-chapter--projects">
+          <ProjectsShowcase />
+          <CapabilitiesSection />
+        </CoffeeChapter>
         <EngineeringFocus />
         <CertificateVault />
-        <ContactFooter />
+        <CoffeeChapter className="coffee-chapter--contact">
+          <ContactFooter />
+        </CoffeeChapter>
       </main>
     </>
   );

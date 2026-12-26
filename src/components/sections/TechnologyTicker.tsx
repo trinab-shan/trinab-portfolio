@@ -41,13 +41,25 @@ function TechnologyItems() {
 
 export function TechnologyTicker() {
   return (
-    <div className="technology-ticker" role="region" aria-label="Technology ticker">
+    <div className="technology-ticker-shell" role="region" aria-label="Technology ticker">
       <ul className="sr-only">
         {TECHNOLOGIES.map(({ name }) => <li key={name}>{name}</li>)}
       </ul>
-      <div className="technology-ticker__track" aria-hidden="true">
-        <div className="technology-ticker__group"><TechnologyItems /></div>
-        <div className="technology-ticker__group"><TechnologyItems /></div>
+      <div className="technology-ticker-mask technology-ticker-mask--outside" aria-hidden="true">
+        <div className="technology-ticker">
+          <div className="technology-ticker__track">
+            <div className="technology-ticker__group"><TechnologyItems /></div>
+            <div className="technology-ticker__group"><TechnologyItems /></div>
+          </div>
+        </div>
+      </div>
+      <div className="technology-ticker-mask technology-ticker-mask--portrait" aria-hidden="true">
+        <div className="technology-ticker technology-ticker--portrait">
+          <div className="technology-ticker__track">
+            <div className="technology-ticker__group"><TechnologyItems /></div>
+            <div className="technology-ticker__group"><TechnologyItems /></div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -110,7 +110,7 @@ export function ProjectsShowcase() {
       <div className="projects-gallery__inner">
         <header className="projects-gallery__header">
           <div>
-            <span className="projects-gallery__eyebrow">Systems in Practice · 01–06</span>
+            <span className="projects-gallery__eyebrow">03 / Work</span>
             <h2 id="projects-heading" className="projects-gallery__heading">
               SELECTED PROJECTS
             </h2>

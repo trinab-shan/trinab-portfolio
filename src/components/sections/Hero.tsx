@@ -25,9 +25,9 @@ export function Hero() {
             sizes="(max-width: 720px) 145vw, (max-width: 1050px) 92vw, 1140px"
           />
         </div>
-      </div>
 
-      <TechnologyTicker />
+        <TechnologyTicker />
+      </div>
 
       <div className="hero__bottom-rail">
         <nav className="hero-social" aria-label="Social links">
