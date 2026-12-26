@@ -14,9 +14,9 @@ export default function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <AboutSection />
+        <ProjectsShowcase />
         <CapabilitiesSection />
         <EngineeringFocus />
-        <ProjectsShowcase />
         <CertificateVault />
         <ContactFooter />
       </main>

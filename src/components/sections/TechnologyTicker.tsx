@@ -1,0 +1,54 @@
+import {
+  siDocker,
+  siFastapi,
+  siGit,
+  siNextdotjs,
+  siPython,
+  siPytorch,
+  siReact,
+  siSqlite,
+  siTypescript,
+} from "simple-icons";
+import { KeyRound } from "lucide-react";
+
+const TECHNOLOGIES = [
+  { name: "Python", icon: siPython },
+  { name: "PyTorch", icon: siPytorch },
+  { name: "FastAPI", icon: siFastapi },
+  { name: "React", icon: siReact },
+  { name: "TypeScript", icon: siTypescript },
+  { name: "Next.js", icon: siNextdotjs },
+  { name: "Docker", icon: siDocker },
+  { name: "Git", icon: siGit },
+  { name: "SQLite", icon: siSqlite },
+  { name: "Cryptography", icon: null },
+] as const;
+
+function TechnologyItems() {
+  return TECHNOLOGIES.map(({ name, icon }) => (
+    <span className="technology-ticker__item" key={name}>
+      {icon ? (
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="technology-ticker__icon">
+          <path d={icon.path} />
+        </svg>
+      ) : (
+        <KeyRound className="technology-ticker__icon" aria-hidden="true" />
+      )}
+      <span>{name}</span>
+    </span>
+  ));
+}
+
+export function TechnologyTicker() {
+  return (
+    <div className="technology-ticker" role="region" aria-label="Technology ticker">
+      <ul className="sr-only">
+        {TECHNOLOGIES.map(({ name }) => <li key={name}>{name}</li>)}
+      </ul>
+      <div className="technology-ticker__track" aria-hidden="true">
+        <div className="technology-ticker__group"><TechnologyItems /></div>
+        <div className="technology-ticker__group"><TechnologyItems /></div>
+      </div>
+    </div>
+  );
+}

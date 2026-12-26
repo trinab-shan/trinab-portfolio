@@ -9,9 +9,9 @@ export const SITE_URL = (
 ).replace(/\/+$/, "");
 
 export const siteMetadata = {
-  title: `${profile.name} — ${profile.title}`,
+  title: `${profile.name} — AI/ML Architect & Software Developer`,
   description:
-    "Portfolio of Trinab Shan S — Building intelligent systems and engineering secure, dependable software infrastructure.",
+    "Portfolio of Trinab Shan S — AI/ML Architect & Software Developer. Explore ongoing systems in medical imaging, secrets infrastructure, institutional security, industrial modeling, and applied cryptography.",
 } as const;
 
 export const qrRedirects = {

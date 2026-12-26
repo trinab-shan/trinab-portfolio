@@ -1,40 +1,43 @@
-import { CodeXml, ContactRound, Mail } from "lucide-react";
 import Image from "next/image";
+import { CodeXml, ContactRound, Mail } from "lucide-react";
 
 import { HeroMarquee } from "@/components/animations/HeroMarquee";
-import { TechMarquee } from "@/components/sections/TechMarquee";
+import { TechnologyTicker } from "@/components/sections/TechnologyTicker";
 import { profile } from "@/data/profile";
 
 export function Hero() {
   return (
-    <section className="p1-hero" aria-labelledby="hero-statement">
-      <div className="p1-hero__stage">
-        <div className="p1-hero__pedestal" aria-hidden="true" />
+    <section
+      className="hero"
+      aria-labelledby="hero-title"
+      style={{ "--hero-portrait": `url("${profile.portrait}")` } as React.CSSProperties}
+    >
+      <div className="hero__stage">
+        <HeroMarquee />
 
-        <div className="p1-hero__name-slot">
-          <HeroMarquee />
-        </div>
-
-        <div className="p1-hero__portrait-frame">
+        <div className="hero__portrait-frame" aria-hidden="true">
           <Image
-            className="p1-hero__portrait"
+            className="hero__portrait"
             src={profile.portrait}
-            alt="Portrait of Trinab Shan S"
+            alt=""
             fill
             priority
-            sizes="(max-width: 720px) 92vw, (max-width: 1050px) 70vw, 900px"
+            sizes="(max-width: 720px) 145vw, (max-width: 1050px) 92vw, 1140px"
           />
-          <div className="p1-hero__portrait-fade" aria-hidden="true" />
         </div>
+      </div>
 
-        <nav className="p1-hero__social" aria-label="Social links">
+      <TechnologyTicker />
+
+      <div className="hero__bottom-rail">
+        <nav className="hero-social" aria-label="Social links">
           <a
             href={profile.linkedin}
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn (opens in a new tab)"
           >
-            <ContactRound size={16} strokeWidth={1.75} aria-hidden="true" />
+            <ContactRound size={15} strokeWidth={1.6} aria-hidden="true" />
             <span>LinkedIn</span>
           </a>
           <a
@@ -43,28 +46,21 @@ export function Hero() {
             rel="noreferrer"
             aria-label="GitHub (opens in a new tab)"
           >
-            <CodeXml size={16} strokeWidth={1.75} aria-hidden="true" />
+            <CodeXml size={15} strokeWidth={1.6} aria-hidden="true" />
             <span>GitHub</span>
           </a>
           <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
-            <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
+            <Mail size={15} strokeWidth={1.6} aria-hidden="true" />
             <span>Email</span>
           </a>
         </nav>
 
-        <div className="p1-hero__positioning">
-          <span className="p1-hero__pos-label">
-            <span className="p1-hero__pos-rule" aria-hidden="true" />
-            AI/ML ENGINEERING × SECURE SYSTEMS
-          </span>
-          <h1 id="hero-statement" className="p1-hero__statement">
-            &ldquo;{profile.positioning}&rdquo;
-          </h1>
-          <p className="p1-hero__supporting">{profile.description}</p>
-        </div>
+        <h1 className="hero-title" id="hero-title">
+          <span className="hero-title__role-top">AI/ML &amp; Secure Systems</span>
+          <span className="hero-title__role-bottom">ENGINEER</span>
+          <span className="hero-title__supporting">Building intelligent systems, secure infrastructure and software that solves real-world problems.</span>
+        </h1>
       </div>
-
-      <TechMarquee />
     </section>
   );
 }

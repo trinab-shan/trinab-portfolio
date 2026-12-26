@@ -183,7 +183,7 @@
   overflow: clip;
   padding-block: clamp(3rem, 5.5vw, 5.25rem) clamp(4.25rem, 7vw, 6.25rem);
   scroll-margin-top: 84px;
-  background: linear-gradient(180deg, var(--color-obsidian) 0%, #09090b 240px);
+  background: #09090b;
   color: #f5f2eb;
   border-top: 0;
 }

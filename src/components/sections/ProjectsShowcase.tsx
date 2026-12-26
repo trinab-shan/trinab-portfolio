@@ -85,6 +85,7 @@ export function ProjectsShowcase() {
     if (Math.abs(delta) > 42) {
       stepCarousel(delta < 0 ? 1 : -1);
     }
+    window.setTimeout(() => { didDrag.current = false; }, 0);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
@@ -109,10 +110,13 @@ export function ProjectsShowcase() {
       <div className="projects-gallery__inner">
         <header className="projects-gallery__header">
           <div>
-            <span className="projects-gallery__eyebrow">Selected Engineering · 01–06</span>
+            <span className="projects-gallery__eyebrow">Systems in Practice · 01–06</span>
             <h2 id="projects-heading" className="projects-gallery__heading">
-              Project Gallery
+              SELECTED PROJECTS
             </h2>
+            <p className="projects-gallery__intro">
+              A collection of problems explored, engineered and built.
+            </p>
           </div>
 
           <div className="projects-gallery__counter-wrap">

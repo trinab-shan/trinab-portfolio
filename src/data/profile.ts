@@ -1,9 +1,9 @@
 export const profile = {
   name: "Trinab Shan S",
-  title: "AI/ML Engineering × Secure Systems",
-  positioning: "Building intelligent systems and engineering secure, dependable software infrastructure.",
+  title: "AI/ML & Software Developer",
+  positioning: "Systems Architect & Builder",
   description:
-    "Exploring the intersection of artificial intelligence, software engineering and security.",
+    "A computer science student focused on designing and building AI/ML and software systems.",
   education: {
     degree: "B.E. Computer Science and Engineering (AI & ML)",
     institution: "KCG College of Technology",
