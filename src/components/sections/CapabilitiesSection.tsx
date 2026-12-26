@@ -1,155 +1,92 @@
-import { TechIcon, type TechIconName } from "@/components/ui/TechIcon";
+import { siFastapi, siNextdotjs, siNodedotjs, siPython, siPytorch, siReact, siTypescript } from "simple-icons";
 
-type SkillTier = "Actively used" | "Developing";
+type BrandIcon = { title: string; path: string };
+type ToolkitItem = { name: string; icon?: BrandIcon };
 
-type SkillItem = {
-  name: string;
-  icon: TechIconName;
-  tier: SkillTier;
-};
-
-type SkillCategory = {
-  letter: "A" | "B" | "C";
-  id: string;
+const toolkitRows: {
   title: string;
   description: string;
-  surface: "ivory" | "mid-brown" | "brown";
-  items: readonly SkillItem[];
-};
-
-const SKILL_CATEGORIES: readonly SkillCategory[] = [
+  primary: ToolkitItem[];
+  supporting: string[];
+}[] = [
   {
-    letter: "A",
-    id: "skills-ai-ml",
     title: "AI & Machine Learning",
-    description: "Preparing data, developing models and turning them into something that works.",
-    surface: "ivory",
-    items: [
-      { name: "Python", icon: "python", tier: "Actively used" },
-      { name: "Machine Learning", icon: "ml", tier: "Actively used" },
-      { name: "Deep Learning", icon: "dl", tier: "Actively used" },
-      { name: "PyTorch", icon: "pytorch", tier: "Developing" },
-      { name: "TensorFlow / Keras", icon: "tensorflow", tier: "Developing" },
-      { name: "ResNet50", icon: "resnet", tier: "Developing" },
-      { name: "Model Development", icon: "model", tier: "Actively used" },
-      { name: "Dataset Processing", icon: "dataset", tier: "Actively used" },
+    description: "Models, data and computer vision",
+    primary: [
+      { name: "Python", icon: siPython },
+      { name: "PyTorch", icon: siPytorch },
+      { name: "Computer Vision" },
     ],
+    supporting: ["Machine Learning", "Deep Learning", "ResNet50"],
   },
   {
-    letter: "B",
-    id: "skills-backend",
-    title: "Backend & Software Engineering",
-    description: "Designing the APIs and applications that make models and ideas usable.",
-    surface: "mid-brown",
-    items: [
-      { name: "FastAPI", icon: "fastapi", tier: "Actively used" },
-      { name: "REST API Development", icon: "rest", tier: "Actively used" },
-      { name: "TypeScript", icon: "typescript", tier: "Actively used" },
-      { name: "React", icon: "react", tier: "Actively used" },
-      { name: "Next.js", icon: "nextjs", tier: "Actively used" },
-      { name: "Node.js / Express", icon: "nodejs", tier: "Actively used" },
-      { name: "SQLite", icon: "sqlite", tier: "Actively used" },
-      { name: "API Architecture", icon: "api-arch", tier: "Actively used" },
+    title: "Backend Engineering",
+    description: "Services and the systems around them",
+    primary: [
+      { name: "FastAPI", icon: siFastapi },
+      { name: "REST APIs" },
+      { name: "Node.js", icon: siNodedotjs },
     ],
+    supporting: ["SQLite", "API Architecture"],
   },
   {
-    letter: "C",
-    id: "skills-security",
-    title: "Security & Infrastructure",
-    description: "Learning to build systems that protect secrets and keep services dependable.",
-    surface: "brown",
-    items: [
-      { name: "Cryptography", icon: "cryptography", tier: "Actively used" },
-      { name: "Secrets Management", icon: "secrets", tier: "Actively used" },
-      { name: "OpenBao", icon: "openbao", tier: "Actively used" },
-      { name: "Secure API Design", icon: "secure-api", tier: "Actively used" },
-      { name: "Docker", icon: "docker", tier: "Actively used" },
-      { name: "Kubernetes", icon: "kubernetes", tier: "Developing" },
-      { name: "CI/CD", icon: "githubactions", tier: "Developing" },
-      { name: "Reverse Proxies", icon: "reverse-proxy", tier: "Developing" },
-      { name: "API Gateways", icon: "api-gateway", tier: "Developing" },
-      { name: "Load Balancing", icon: "load-balancing", tier: "Developing" },
-    ],
+    title: "Security Engineering",
+    description: "Reliability, privacy and trust boundaries",
+    primary: [{ name: "Cryptography" }, { name: "Secrets Management" }],
+    supporting: ["Secure API Design"],
   },
-] as const;
+  {
+    title: "Frontend & Development",
+    description: "Interfaces and developer workflows",
+    primary: [
+      { name: "React", icon: siReact },
+      { name: "Next.js", icon: siNextdotjs },
+      { name: "TypeScript", icon: siTypescript },
+    ],
+    supporting: ["Tailwind CSS", "Git", "Docker"],
+  },
+];
 
 export function CapabilitiesSection() {
   return (
-    <section
-      id="capabilities"
-      className="p1-skills"
-      aria-labelledby="capabilities-heading"
-    >
-      <div className="p1-skills__transition-top" aria-hidden="true" />
-      <div className="p1-container">
-        <header className="p1-skills__header">
+    <section id="capabilities" className="capabilities-section" aria-labelledby="capabilities-heading">
+      <div className="chapter-shell">
+        <header className="toolkit-header">
           <div>
-            <span className="p1-eyebrow p1-eyebrow--on-cream">03 · Capabilities</span>
-            <h2 id="capabilities-heading" className="p1-skills__heading">
-              What I know and <em>build.</em>
-            </h2>
+            <span className="chapter-index">04 / Toolkit</span>
+            <h2 id="capabilities-heading" className="toolkit-title">THE ENGINEERING TOOLKIT</h2>
           </div>
-
-          <div className="p1-skills__legend" aria-label="Skill proficiency tiers">
-            <span className="p1-skills__legend-item">
-              <span className="p1-tier-dot p1-tier-dot--active" aria-hidden="true" />
-              <span>Actively used — appears in real project work</span>
-            </span>
-            <span className="p1-skills__legend-item">
-              <span className="p1-tier-dot p1-tier-dot--developing" aria-hidden="true" />
-              <span>Developing — building proficiency</span>
-            </span>
-          </div>
+          <p className="toolkit-intro">
+            Technologies I have applied across projects, strengthened through implementation and continue to explore.
+          </p>
         </header>
 
-        <div className="p1-skills__panels">
-          {SKILL_CATEGORIES.map((category) => (
-            <section
-              key={category.letter}
-              aria-labelledby={category.id}
-              className={`p1-skill-panel p1-skill-panel--${category.surface}`}
-            >
-              <div className="p1-skill-panel__head">
-                <span className="p1-skill-panel__letter" aria-hidden="true">
-                  {category.letter}
-                </span>
-                <div className="p1-skill-panel__copy">
-                  <h3 id={category.id} className="p1-skill-panel__title">
-                    {category.title}
-                  </h3>
-                  <p className="p1-skill-panel__desc">{category.description}</p>
+        <div className="toolkit-list">
+          {toolkitRows.map((row, index) => (
+            <article className="toolkit-row" key={row.title} tabIndex={0}>
+              <div className="toolkit-row__heading-wrap">
+                <h3 className="toolkit-row__heading">{row.title}</h3>
+                <p className="toolkit-row__description">{row.description}</p>
+              </div>
+              <div className="toolkit-row__content">
+                <div className="toolkit-row__primary" aria-label={`${row.title} primary technologies`}>
+                  {row.primary.map((tool) => (
+                    <span className="toolkit-primary" key={tool.name}>
+                      {tool.icon ? (
+                        <svg className="toolkit-primary__logo" viewBox="0 0 24 24" role="img" aria-label={`${tool.name} logo`}>
+                          <path d={tool.icon.path} />
+                        </svg>
+                      ) : null}
+                      <span>{tool.name}</span>
+                    </span>
+                  ))}
+                </div>
+                <div className="toolkit-row__supporting" aria-label={`${row.title} supporting concepts`}>
+                  {row.supporting.map((item) => <span key={item}>{item}</span>)}
                 </div>
               </div>
-
-              <ul className="p1-skill-grid">
-                {category.items.map((item) => {
-                  const isActivelyUsed = item.tier === "Actively used";
-                  return (
-                    <li
-                      key={item.name}
-                      className="p1-skill-tile"
-                      tabIndex={0}
-                    >
-                      <div className="p1-skill-tile__top">
-                        <span className="p1-skill-tile__icon">
-                          <TechIcon name={item.icon} size={22} />
-                        </span>
-                        <span className="p1-skill-tile__tier">
-                          <span
-                            className={`p1-tier-dot ${
-                              isActivelyUsed ? "p1-tier-dot--active" : "p1-tier-dot--developing"
-                            }`}
-                            aria-hidden="true"
-                          />
-                          <span>{item.tier}</span>
-                        </span>
-                      </div>
-                      <span className="p1-skill-tile__name">{item.name}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+              <span className="sr-only">Row {String(index + 1).padStart(2, "0")}</span>
+            </article>
           ))}
         </div>
       </div>

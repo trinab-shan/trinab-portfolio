@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDownToLine, ArrowUpRight, Check, CodeXml, ContactRound, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -28,125 +28,69 @@ export function ContactFooter() {
 
     if (success) {
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2600);
+      window.setTimeout(() => setCopied(false), 2400);
     }
   };
 
   return (
     <div className="contact-footer-wrap">
-      <section
-        id="contact"
-        className="contact-section"
-        aria-labelledby="contact-heading"
-      >
-        <div className="contact-section__atmosphere" aria-hidden="true" />
-        <div className="phase4-container">
-          <div className="contact-card">
-            <div className="contact-card__content">
-              <span className="phase4-eyebrow">Direct Channels</span>
-              <h2 id="contact-heading" className="contact-card__title">
-                Let&apos;s build something grounded and resilient.
-              </h2>
-              <p className="contact-card__intro">
-                Open to conversations around software engineering, AI/ML architecture, research
-                collaborations, and technical opportunities.
-              </p>
+      <section id="contact" className="contact-section" aria-labelledby="contact-heading">
+        <div className="chapter-shell">
+          <span className="chapter-index">07 / Next</span>
+          <h2 id="contact-heading" className="closing-title">LET&apos;S BUILD SOMETHING MEANINGFUL.</h2>
+          <p className="closing-intro">
+            Interested in intelligent systems, secure engineering or building something that matters? Let&apos;s connect.
+          </p>
+
+          <div className="contact-rows">
+            <div className="contact-row">
+              <span className="contact-row__label">Email</span>
+              <a className="contact-row__link" href={`mailto:${profile.email}`}>{profile.email}</a>
+              <div className="contact-row__copy-wrap">
+                <button className="contact-row__copy" type="button" onClick={handleCopyEmail}>
+                  {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                  <span>{copied ? "Copied" : "Copy Email"}</span>
+                </button>
+                <span className="contact-row__status" aria-live="polite">{copied ? "Copied" : ""}</span>
+              </div>
             </div>
 
-            <div className="contact-card__actions">
-              <div className="contact-email-row">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="contact-btn contact-btn--primary"
-                  aria-label={`Send email to ${profile.email}`}
-                >
-                  <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
-                  <span>{profile.email}</span>
-                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
-                </a>
+            <div className="contact-row">
+              <span className="contact-row__label">LinkedIn</span>
+              <a className="contact-row__link" href={profile.linkedin} target="_blank" rel="noreferrer">
+                <span>Connect on LinkedIn</span><ArrowUpRight size={19} aria-hidden="true" />
+              </a>
+            </div>
 
-                <button
-                  type="button"
-                  className={`contact-btn contact-btn--copy${copied ? " contact-btn--copied" : ""}`}
-                  onClick={handleCopyEmail}
-                  aria-live="polite"
-                >
-                  {copied ? (
-                    <>
-                      <Check size={15} strokeWidth={2.2} aria-hidden="true" />
-                      <span>Email Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={15} strokeWidth={1.8} aria-hidden="true" />
-                      <span>Copy Email</span>
-                    </>
-                  )}
-                </button>
-              </div>
+            <div className="contact-row">
+              <span className="contact-row__label">GitHub</span>
+              <a className="contact-row__link" href={profile.github} target="_blank" rel="noreferrer">
+                <span>View GitHub profile</span><ArrowUpRight size={19} aria-hidden="true" />
+              </a>
+            </div>
 
-              <div className="contact-links-row">
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-btn"
-                  aria-label="GitHub profile (opens in a new tab)"
-                >
-                  <CodeXml size={15} strokeWidth={1.8} aria-hidden="true" />
-                  <span>GitHub</span>
-                  <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                </a>
-
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-btn"
-                  aria-label="LinkedIn profile (opens in a new tab)"
-                >
-                  <ContactRound size={15} strokeWidth={1.8} aria-hidden="true" />
-                  <span>LinkedIn</span>
-                  <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
-                </a>
-
-                <a
-                  href={profile.resume}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-btn contact-btn--gold"
-                  aria-label="Download Resume PDF (opens in a new tab)"
-                >
-                  <ArrowDownToLine size={15} strokeWidth={1.8} aria-hidden="true" />
-                  <span>Resume PDF</span>
-                </a>
-              </div>
+            <div className="contact-row">
+              <span className="contact-row__label">Resume PDF</span>
+              <a className="contact-row__link" href={profile.resume} target="_blank" rel="noreferrer">
+                <span>Download resume</span><ArrowUpRight size={19} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       <footer className="site-footer">
-        <div className="phase4-container site-footer__inner">
+        <div className="site-footer__inner">
           <div className="site-footer__brand">
-            <span className="site-footer__copyright">© Trinab Shan.</span>
-            <span className="site-footer__role">{profile.title}</span>
+            <span className="site-footer__copyright">Trinab Shan S</span>
+            <span className="site-footer__role">AI/ML &amp; Secure Systems Engineer</span>
           </div>
-
           <nav className="site-footer__nav" aria-label="Footer navigation">
+            <Link href="#about">About</Link>
             <Link href="#projects">Projects</Link>
             <Link href="#achievements">Achievements</Link>
-            <Link href="#about">About</Link>
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-            <a href={`mailto:${profile.email}`}>Email</a>
-            <a href={profile.resume} target="_blank" rel="noreferrer">
-              Resume
-            </a>
+            <Link href={profile.resume} target="_blank" rel="noreferrer">Resume PDF</Link>
+            <Link href="#contact">Contact</Link>
           </nav>
         </div>
       </footer>

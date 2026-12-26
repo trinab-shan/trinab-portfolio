@@ -1,35 +1,43 @@
 @import "tailwindcss";
-@import "./redesign-part1.css";
+@import "./hero.css";
 @import "./phase3.css";
 @import "./phase4.css";
 @import "./case-study.css";
+@import "./magazine.css";
 
 :root {
   color-scheme: light;
-  --color-cream: #f0e8d8;
-  --color-ivory: #f7f3ec;
-  --color-espresso: #3b2921;
-  --color-brown: #4a3026;
-  --color-obsidian: #100e0d;
-  --color-charcoal: #24211f;
-  --color-gold: #b99a62;
-  --color-taupe: #c7b8a5;
-  --color-espresso-muted: rgb(59 41 33 / 78%);
-  --border-gold-hairline: rgb(185 154 98 / 45%);
-  --border-taupe-hairline: rgb(199 184 165 / 24%);
+  --bg-canvas: #e4e0d7;
+  --bg-surface: #f0ece4;
+  --text-primary: #171614;
+  --text-secondary: #51493d;
+  --text-bronze: #5b431b;
+  --accent-gold: #aa8540;
+  --accent-olive: #5b431b;
+  --border-soft: rgba(23, 22, 20, 0.16);
+  /* Legacy token aliases preserved for compatibility */
+  --bg-obsidian: #e4e0d7;
+  --bg-midnight: #f0ece4;
+  --accent-crimson: #5b431b;
+  --glow-crimson: #5b431b;
+  --accent-gold-bright: #5b431b;
+  --text-ivory: #171614;
+  --text-muted: #51493d;
+  --border-subtle: rgba(23, 22, 20, 0.16);
 }
 
 @theme inline {
-  --color-cream: var(--color-cream);
-  --color-ivory: var(--color-ivory);
-  --color-espresso: var(--color-espresso);
-  --color-brown: var(--color-brown);
-  --color-obsidian: var(--color-obsidian);
-  --color-charcoal: var(--color-charcoal);
-  --color-gold: var(--color-gold);
-  --color-taupe: var(--color-taupe);
+  --color-obsidian: var(--bg-canvas);
+  --color-midnight: var(--bg-surface);
+  --color-crimson: var(--accent-olive);
+  --color-crimson-glow: var(--accent-olive);
+  --color-gold: var(--accent-olive);
+  --color-gold-bright: var(--text-primary);
+  --color-ivory: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-border-subtle: var(--border-soft);
   --font-display: var(--font-anton), Impact, sans-serif;
-  --font-editorial: var(--font-cormorant), Georgia, serif;
+  --font-editorial: var(--font-manrope), Arial, sans-serif;
   --font-sans: var(--font-manrope), Arial, sans-serif;
   --font-signature: var(--font-beau), cursive;
   --font-code: var(--font-mono), ui-monospace, monospace;
@@ -43,7 +51,7 @@
 
 html {
   min-width: 320px;
-  background: var(--color-cream);
+  background: var(--bg-canvas);
   scroll-behavior: smooth;
 }
 
@@ -51,22 +59,26 @@ body {
   min-height: 100svh;
   margin: 0;
   overflow-x: clip;
-  background: var(--color-cream);
-  color: var(--color-espresso);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(rgb(17 17 17 / 7%) 0.7px, transparent 0.9px),
+    radial-gradient(rgb(138 103 42 / 8%) 0.65px, transparent 0.9px);
+  background-position: 4px 7px, 13px 15px;
+  background-size: 24px 24px, 32px 32px;
+  color: var(--text-primary);
   font-family: var(--font-manrope), Arial, sans-serif;
-  font-size: 16px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-espresso);
-  color: var(--color-ivory);
+  background: var(--text-primary);
+  color: var(--bg-canvas);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--accent-olive);
   outline-offset: 3px;
 }
 
@@ -76,10 +88,10 @@ body {
   top: -100px;
   left: 1rem;
   padding: 0.65rem 1.2rem;
-  border: 1px solid var(--color-gold);
+  border: 1px solid #d4af37;
   border-radius: 9999px;
-  background: var(--color-espresso);
-  color: var(--color-ivory);
+  background: #111111;
+  color: #ffffff;
   font-family: var(--font-manrope), Arial, sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
@@ -89,6 +101,42 @@ body {
 
 .skip-link:focus {
   top: 1rem;
+}
+
+.foundation-screen {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  padding: clamp(2rem, 8vw, 8rem);
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(110 19 40 / 20%), transparent 34rem),
+    var(--bg-obsidian);
+}
+
+.foundation-screen h1 {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.foundation-screen p {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.foundation-screen .foundation-screen__eyebrow {
+  color: var(--accent-gold-bright);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
