@@ -866,3 +866,11 @@ html::-webkit-scrollbar-corner { background: transparent; }
   .case-signal__pulse, .case-signal__ring { display: none; }
   .case-next__line { transform: scaleX(1); transition: none; }
 }
+
+/* Keep the desktop name just above center and the ticker close beneath it. */
+@media (min-width: 721px) {
+  .hero-marquee { top: 46svh; }
+  .technology-ticker {
+    top: calc(46svh + clamp(2.5rem, 5.9vw, 6.125rem) + clamp(0.75rem, 1.5vh, 1.25rem));
+  }
+}
