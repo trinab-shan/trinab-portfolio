@@ -123,11 +123,11 @@ export function ContactFooter() {
             <span className="site-footer__role">AI/ML &amp; Secure Systems Engineer</span>
           </div>
           <nav className="site-footer__nav" aria-label="Footer navigation">
-            <Link href="#about">About</Link>
-            <Link href="#projects">Projects</Link>
-            <Link href="#achievements">Achievements</Link>
+            <Link href="/#about">About</Link>
+            <Link href="/#projects">Projects</Link>
+            <Link href="/#achievements">Achievements</Link>
             <Link href={profile.resume} target="_blank" rel="noreferrer">Resume PDF</Link>
-            <Link href="#contact">Contact</Link>
+            <Link href="/#contact">Contact</Link>
           </nav>
         </div>
       </footer>

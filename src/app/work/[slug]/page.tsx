@@ -2,12 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Navbar } from "@/components/layout/Navbar";
-import { CaseStudyHero } from "@/components/projects/CaseStudyHero";
-import { CaseStudyOverview } from "@/components/projects/CaseStudyOverview";
-import { ProjectArchitecture } from "@/components/projects/ProjectArchitecture";
-import { ProjectMediaGallery } from "@/components/projects/ProjectMediaGallery";
-import { ProjectNavigation } from "@/components/projects/ProjectNavigation";
-import { TechnologyList } from "@/components/projects/TechnologyList";
+import { CaseStudyTemplate } from "@/components/projects/CaseStudyTemplate";
 import { ContactFooter } from "@/components/sections/ContactFooter";
 import { projects } from "@/data/projects";
 
@@ -58,12 +53,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
     <>
       <Navbar />
       <main id="main-content" tabIndex={-1} className="case-study-page">
-        <CaseStudyHero project={project} />
-        <CaseStudyOverview project={project} />
-        <ProjectArchitecture project={project} />
-        <TechnologyList project={project} />
-        <ProjectMediaGallery project={project} />
-        <ProjectNavigation project={project} />
+        <CaseStudyTemplate project={project} />
       </main>
       <ContactFooter />
     </>
