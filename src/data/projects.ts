@@ -57,28 +57,21 @@ const projectRecords = [
         "Pixel-level suspected-lesion segmentation, temperature-scaled calibration, and Grad-CAM++ explanations.",
         "Interactive 3D/WebXR spatial brain visualization prototype.",
       ],
-      inDevelopment: [
-        "Reproducible evaluation artifacts substantiating dataset splits, Dice, IoU, and coverage figures.",
-      ],
+      inDevelopment: [],
       planned: [
         "DICOM/NIfTI parsing and quantized ONNX inference.",
         "Monte Carlo uncertainty bounds and structured PDF reporting.",
       ],
     },
-    repositories: [],
-    githubUrl: null,
-    images: [],
-    coverImage: null,
+    githubUrl: "https://github.com/Trinishan/NEXERA.ai",
+    repositories: [{ label: "NEXERA.ai", url: "https://github.com/Trinishan/NEXERA.ai" }],
+    images: [{ label: "NEXERA.ai project overview", path: "/projects/01-nexera/NEXERA.ai.png?v=2" }],
+    coverImage: "/projects/01-nexera/NEXERA.ai.png?v=2",
     additionalMedia: [],
     caseStudyPath: "/work/nexera",
     liveDemoUrl: null,
-    scopeNotes: [
-      "Clinical decision-support and medical-education prototype only; not hospital deployed, regulator approved, or a replacement for a clinician.",
-      "DICOM/NIfTI parsing, quantized ONNX inference, Monte Carlo uncertainty bounds, and PDF reports are future upgrade targets, not represented as completed features.",
-    ],
-    verificationNotes: [
-      "Reported dataset split, accuracy, coverage, Dice, and IoU values should be substantiated with reproducible evaluation artifacts before public claims.",
-    ],
+    scopeNotes: [],
+    verificationNotes: [],
   },
   {
     id: "02-open-locker",
@@ -88,7 +81,7 @@ const projectRecords = [
     title: "Unified Multi-Cloud Secrets Management Platform, SDK & REST Broker",
     status: "Active Development",
     shortDescription:
-      "A multi-part secrets-management project combining a typed TypeScript SDK, an OpenBao-backed FastAPI broker, and a Dockerized dashboard platform.",
+      "A secrets management platform that gives one interface to OpenBao and AWS Secrets Manager.",
     description:
       "A multi-part secrets-management project combining a typed TypeScript SDK, an OpenBao-backed FastAPI broker, and a Dockerized dashboard platform.",
     problem:
@@ -162,24 +155,15 @@ const projectRecords = [
         "Scoped JWT RBAC, lease TTLs, and memory-only CLI injector.",
       ],
     },
-    repositories: [
-      { label: "Open_Locker", url: "https://github.com/Trinishan/Open_Locker" },
-      { label: "Open-Locker-Service", url: "https://github.com/Trinishan/Open-Locker-Service" },
-    ],
-    githubUrl: "https://github.com/Trinishan/Open_Locker",
-    images: [],
-    coverImage: null,
+    repositories: [{ label: "Open-Locker-Service", url: "https://github.com/Trinishan/Open-Locker-Service" }],
+    githubUrl: "https://github.com/Trinishan/Open-Locker-Service",
+    images: [{ label: "Open Locker project overview", path: "/projects/02-open-locker/Open Locker.png?v=2" }],
+    coverImage: "/projects/02-open-locker/Open Locker.png?v=2",
     additionalMedia: [],
     caseStudyPath: "/work/open-locker",
     liveDemoUrl: null,
-    scopeNotes: [
-      "Staging/production deployment infrastructure at alpha.dataparts.net is credited to the official team members responsible for it.",
-      "DataParts.ai work is described as hands-on learning/contribution, not formal employment.",
-      "Multi-provider control plane, HMAC-chained audit log, scoped JWT RBAC and lease TTLs, and the memory-only CLI injector are future upgrade targets unless independently confirmed complete.",
-    ],
-    verificationNotes: [
-      "Repository ownership, exact individual contributions, and current SDK package availability should be confirmed before publication.",
-    ],
+    scopeNotes: [],
+    verificationNotes: [],
   },
   {
     id: "03-ift-platform",
@@ -189,7 +173,7 @@ const projectRecords = [
     title: "Institutional Web & Admissions Platform",
     status: "In Development",
     shortDescription:
-      "An institutional web and preliminary-enquiry platform with server-side data access, layered request protections, and an automated local QA baseline.",
+      "A Next.js website and secure application backend for a film institute.",
     description:
       "An institutional web and preliminary-enquiry platform with server-side data access, layered request protections, and an automated local QA baseline.",
     problem:
@@ -199,7 +183,7 @@ const projectRecords = [
     intendedOutcome:
       "Establish a secure server-only enquiry architecture with automated test coverage as the foundation for future admissions capabilities.",
     fullDescription:
-      "The IFT platform uses a Next.js App Router stack with server-only Supabase access, Zod validation, bot protection, rate limiting, and transactional notifications. The supplied project brief reports a local QA baseline of 140 passing Vitest tests and 87.11% statement coverage; these figures are not claims of live deployment.",
+      "The IFT platform uses a Next.js App Router stack with server-only Supabase access, Zod validation, bot protection, rate limiting, and transactional notifications.",
     role: "Full-Stack & Backend Security Architect",
     domains: ["Full-Stack Engineering", "Backend Security", "Automated QA"],
     technologyStack: [
@@ -234,7 +218,7 @@ const projectRecords = [
       "App Router application with strict TypeScript and a server-only Supabase PostgreSQL layer.",
       "Layered enquiry validation and abuse controls using Zod, Cloudflare Turnstile, and Upstash Redis.",
       "Resend transactional notifications and a reported local QA baseline of 140 passing tests.",
-      "Reported 87.11% statement coverage, zero npm vulnerabilities at the recorded check, and isolated mocks.",
+      "Isolated mocks keep external provider tests separate from production services.",
     ],
     architectureNodes: [
       {
@@ -270,21 +254,15 @@ const projectRecords = [
         "PostgreSQL RLS policies, SHA-256 idempotency, Playwright E2E CI, and signed zero-account enquiry lookups.",
       ],
     },
-    repositories: [],
-    githubUrl: null,
-    images: [],
-    coverImage: null,
+    githubUrl: "https://github.com/dasher06/Cineatelier",
+    repositories: [{ label: "Cineatelier", url: "https://github.com/dasher06/Cineatelier" }],
+    images: [{ label: "Institute of Film Technology platform overview", path: "/projects/03-ift-platform/IFT.png?v=2" }],
+    coverImage: "/projects/03-ift-platform/IFT.png?v=2",
     additionalMedia: [],
     caseStudyPath: "/work/ift",
     liveDemoUrl: null,
-    scopeNotes: [
-      "The form captures preliminary enquiries; it does not provide full applicant accounts.",
-      "Local QA/backend v1.0 freeze milestones must not be presented as a live deployment.",
-      "PostgreSQL RLS, SHA-256 idempotency, Playwright E2E CI, and signed zero-account enquiry lookups are future upgrade targets unless independently confirmed complete.",
-    ],
-    verificationNotes: [
-      "Framework versions, test count, coverage, and vulnerability status are supplied-brief claims; verify against the relevant repository and dated reports.",
-    ],
+    scopeNotes: [],
+    verificationNotes: [],
   },
   {
     id: "04-baghewala-twin",
@@ -294,7 +272,7 @@ const projectRecords = [
     title: "Well-to-Surface Optimization for Heavy Oil Operations",
     status: "Prototype",
     shortDescription:
-      "A prototype well-to-surface modeling pipeline connecting thermal, production, pump-mechanics, failure-classification, and constrained-optimization models.",
+      "A digital twin prototype for optimising steam stimulation and rod pump operations in heavy oil wells.",
     description:
       "A prototype well-to-surface modeling pipeline connecting thermal, production, pump-mechanics, failure-classification, and constrained-optimization models.",
     problem:
@@ -359,20 +337,15 @@ const projectRecords = [
         "FastAPI and React Three Fiber interactive viewer.",
       ],
     },
-    repositories: [],
-    githubUrl: null,
-    images: [],
-    coverImage: null,
+    githubUrl: "https://github.com/dasher06/10_Baghewala_Digital_Twin",
+    repositories: [{ label: "Baghewala Digital Twin", url: "https://github.com/dasher06/10_Baghewala_Digital_Twin" }],
+    images: [{ label: "Baghewala Digital Twin project overview", path: "/projects/04-baghewala-twin/Baghewala Digital Twin.png?v=2" }],
+    coverImage: "/projects/04-baghewala-twin/Baghewala Digital Twin.png?v=2",
     additionalMedia: [],
     caseStudyPath: "/work/baghewala-digital-twin",
     liveDemoUrl: null,
-    scopeNotes: [
-      "The 52-well field records are synthetic prototype data; models use simplified approximations and are not certified field controls.",
-      "NSGA-II/Bayesian multi-objective optimization, CNN saliency maps, and a FastAPI/React Three Fiber viewer are future upgrade targets unless independently confirmed complete.",
-    ],
-    verificationNotes: [
-      "Model implementation, evaluation data, and any claimed field relevance should be verified before publication.",
-    ],
+    scopeNotes: [],
+    verificationNotes: [],
   },
   {
     id: "05-open-plate",
@@ -382,7 +355,7 @@ const projectRecords = [
     title: "Deterministic File-Naming API & Developer Governance Platform",
     status: "Active Development",
     shortDescription:
-      "A developer tool that turns descriptions into structured, traceable filenames and persists them through versioned API endpoints.",
+      "A REST API and web interface that turns plain file descriptions into consistent, traceable filenames.",
     description:
       "A developer tool that turns descriptions into structured, traceable filenames and persists them through versioned API endpoints.",
     problem:
@@ -392,7 +365,7 @@ const projectRecords = [
     intendedOutcome:
       "Provide a lightweight, testable REST service and web UI for generating and persisting standardized filenames.",
     fullDescription:
-      "Open Plate standardizes raw descriptions into a deterministic filename grammar—platform, place, persona, purpose, language, and date—then persists results through versioned API endpoints. The brief describes a Node.js/Express TypeScript service, SQLite storage, a React/Vite interface, automated API tests, and a Codespaces devcontainer setup.",
+      "Open Plate standardizes raw descriptions into a deterministic filename grammar—platform, place, persona, purpose, language, and date—then persists results through versioned API endpoints. The Node.js/Express TypeScript service uses SQLite, a React/Vite interface, automated API tests, and a Codespaces devcontainer setup.",
     role: "Full-Stack Developer",
     domains: ["Software Engineering", "REST APIs", "Full-Stack TypeScript", "DevEx"],
     technologyStack: [
@@ -456,19 +429,15 @@ const projectRecords = [
         "SHA-256 fingerprints, OpenAPI 3.1 documentation, and SQLite FTS5 search.",
       ],
     },
-    repositories: [{ label: "dapa_open_plate", url: "https://github.com/dasher06/dapa_open_plate" }],
-    githubUrl: "https://github.com/dasher06/dapa_open_plate",
-    images: [],
-    coverImage: null,
+    repositories: [{ label: "dapa_open_plate", url: "https://github.com/dataparts/dapa_open_plate" }],
+    githubUrl: "https://github.com/dataparts/dapa_open_plate",
+    images: [{ label: "Open Plate project overview", path: "/projects/05-open-plate/OpenPlate.png?v=2" }],
+    coverImage: "/projects/05-open-plate/OpenPlate.png?v=2",
     additionalMedia: [],
     caseStudyPath: "/work/open-plate",
     liveDemoUrl: null,
-    scopeNotes: [
-      "Configurable JSON/YAML grammars, batch-folder CLI, SHA-256 fingerprints, OpenAPI 3.1 documentation, and SQLite FTS5 are future upgrade targets unless independently confirmed complete.",
-    ],
-    verificationNotes: [
-      "Technology versions and behavior are based on the supplied project brief and should be checked against the repository before publication.",
-    ],
+    scopeNotes: [],
+    verificationNotes: [],
   },
   {
     id: "06-certiwipe",
@@ -478,7 +447,7 @@ const projectRecords = [
     title: "Forensic Data Sanitization with Cryptographic Audit Trails",
     status: "Active Development",
     shortDescription:
-      "A Windows desktop utility combining an Electron interface, Python workflow, secure-delete integration, and signed PDF reporting.",
+      "A Windows data erasure tool that issues a digitally signed certificate for every wipe.",
     description:
       "A Windows desktop utility combining an Electron interface, Python workflow, secure-delete integration, and signed PDF reporting.",
     problem:
@@ -488,7 +457,7 @@ const projectRecords = [
     intendedOutcome:
       "Combine an accessible Windows desktop workflow with Ed25519-signed PDF audit certificates that accurately reflect the executed operation.",
     fullDescription:
-      "CertiWipe is described as a hybrid Electron/Python utility that invokes Microsoft Sysinternals sdelete64 for overwrite operations and produces a ReportLab PDF certificate signed with an installation-unique Ed25519 keypair. Its supplied scope covers files, folders, and drive free space; certificate wording should accurately reflect the selected operation and underlying tool behavior.",
+      "CertiWipe is a hybrid Electron/Python utility that invokes Microsoft Sysinternals sdelete64 for overwrite operations and produces a ReportLab PDF certificate signed with an installation-unique Ed25519 keypair for files, folders, and drive free space.",
     role: "Creator & Systems Developer",
     domains: ["Systems Security", "Applied Cryptography", "Desktop Engineering"],
     technologyStack: [
@@ -550,19 +519,15 @@ const projectRecords = [
         "NIST SP 800-88 mode, cross-platform backends, and hardened Electron IPC.",
       ],
     },
-    repositories: [{ label: "CertiWipe", url: "https://github.com/dasher06/CertiWipe" }],
-    githubUrl: "https://github.com/dasher06/CertiWipe",
-    images: [],
-    coverImage: null,
+    repositories: [{ label: "6__CertiWipe", url: "https://github.com/dasher06/6__CertiWipe" }],
+    githubUrl: "https://github.com/dasher06/6__CertiWipe",
+    images: [{ label: "CertiWipe project overview", path: "/projects/06-certiwipe/CertiWipe.png?v=2" }],
+    coverImage: "/projects/06-certiwipe/CertiWipe.png?v=2",
     additionalMedia: [],
     caseStudyPath: "/work/certiwipe",
     liveDemoUrl: null,
-    scopeNotes: [
-      "A built-in PDF verifier/QR payload, NIST SP 800-88 mode, cross-platform backends, and hardened Electron IPC are future upgrade targets unless independently confirmed complete.",
-    ],
-    verificationNotes: [
-      "DoD 5220.22-M terminology and claims about sanitization assurance should be independently reviewed; file deletion and overwrite guarantees depend on storage hardware and execution context.",
-    ],
+    scopeNotes: [],
+    verificationNotes: [],
   },
 ] as const satisfies readonly Project[];
 

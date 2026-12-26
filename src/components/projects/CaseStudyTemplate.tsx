@@ -2,36 +2,10 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { RepositoryPanel } from "@/components/projects/RepositoryPanel";
+import { caseStudies } from "@/data/case-studies";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/portfolio";
-
-type StorySection = {
-  id: string;
-  label: string;
-  title: string;
-  paragraphs?: readonly string[];
-  items?: readonly string[];
-};
-
-function buildStory(project: Project): StorySection[] {
-  const sections: StorySection[] = [
-    { id: "context", label: "Context", title: "Project overview", paragraphs: [project.fullDescription] },
-    { id: "problem", label: "Problem", title: "The problem", paragraphs: [project.problem] },
-    { id: "why-it-matters", label: "Context", title: "Why it matters", paragraphs: [project.whyItMatters] },
-    { id: "intended-outcome", label: "Outcome", title: "Intended outcome", paragraphs: [project.intendedOutcome] },
-    { id: "role", label: "Role", title: "Role and domains", paragraphs: [project.role, project.domains.join(" · ")] },
-    { id: "architecture", label: "Structure", title: "System structure", items: project.architectureNodes.map((node) => `${node.layer}: ${node.title}. ${node.detail}`) },
-    { id: "implemented", label: "Implemented", title: "Implemented", items: project.featureBuckets.implemented },
-    { id: "in-development", label: "In development", title: "In development", items: project.featureBuckets.inDevelopment },
-    { id: "planned", label: "Planned", title: "Planned", items: project.featureBuckets.planned },
-    { id: "scope", label: "Scope", title: "Scope and framing", items: project.scopeNotes },
-    { id: "verification", label: "Verification", title: "Verification notes", items: project.verificationNotes },
-  ];
-
-  return sections.filter((section) =>
-    Boolean(section.paragraphs?.some((item) => item.trim()) || section.items?.some((item) => item.trim())),
-  );
-}
 
 function SignalComposition({ project }: { project: Project }) {
   const number = String(project.order).padStart(2, "0");
@@ -62,7 +36,7 @@ function VisualStage({ project }: { project: Project }) {
     <section className="case-visual" aria-label={`${project.name} visual stage`}>
       <div className="case-visual__surface">
         <div className="case-visual__inner">
-          <span className="case-kicker">02 / Visual stage</span>
+          <span className="case-kicker">Visual Stage</span>
           {media.length ? (
             <div className="case-visual__gallery">
               {media.map((item, index) => (
@@ -82,7 +56,7 @@ function VisualStage({ project }: { project: Project }) {
 }
 
 export function CaseStudyTemplate({ project }: { project: Project }) {
-  const story = buildStory(project);
+  const story = caseStudies[project.slug];
   const currentIndex = projects.findIndex((item) => item.slug === project.slug);
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
@@ -91,25 +65,25 @@ export function CaseStudyTemplate({ project }: { project: Project }) {
       <header className="case-opening">
         <div className="case-container">
           <Link href="/#projects" className="case-back"><ArrowLeft size={17} aria-hidden="true" /> Back to All Projects</Link>
-          <div className="case-opening__meta">
-            <span className="case-status">{project.status}</span>
-            <span className="case-kicker">01 / {String(project.order).padStart(2, "0")} · {project.domains.join(" / ")}</span>
-          </div>
-          <h1 className="case-opening__title">{project.name}</h1>
-          <p className="case-opening__subtitle">{project.title}</p>
-          <p className="case-opening__description">{project.shortDescription}</p>
-          <div className="case-opening__tech" aria-label={`${project.name} technologies`}>
-            <span>TECHNOLOGIES</span>
-            <ul>{project.technologyStack.map((technology) => <li key={technology}>{technology}</li>)}</ul>
-          </div>
-          {project.repositories.length ? (
-            <div className="case-opening__links">
-              {project.repositories.map((repository) => (
-                <a key={repository.url} href={repository.url} target="_blank" rel="noreferrer">{repository.label}<ArrowUpRight size={16} aria-hidden="true" /></a>
-              ))}
-              {project.liveDemoUrl ? <a href={project.liveDemoUrl} target="_blank" rel="noreferrer">Live project<ArrowUpRight size={16} aria-hidden="true" /></a> : null}
+          <div className="case-opening__layout">
+            <div className="case-opening__copy">
+              <div className="case-opening__meta">
+                <span className="case-status">{project.status}</span>
+                <span className="case-kicker">{String(project.order).padStart(2, "0")} · {project.domains.join(" / ")}</span>
+              </div>
+              <h1 className="case-opening__title">{project.name}</h1>
+              <p className="case-opening__subtitle">{project.title}</p>
+              <p className="case-opening__description">{project.shortDescription}</p>
+              {project.liveDemoUrl ? (
+                <div className="case-opening__links">
+                  <a href={project.liveDemoUrl} target="_blank" rel="noopener noreferrer">
+                    Live project <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              ) : null}
             </div>
-          ) : null}
+            <RepositoryPanel project={project} />
+          </div>
         </div>
       </header>
 
@@ -118,14 +92,14 @@ export function CaseStudyTemplate({ project }: { project: Project }) {
       <section className="case-story" aria-labelledby="case-story-title">
         <div className="case-container">
           <header className="case-story__header">
-            <span className="case-kicker">03 / Story</span>
+            <span className="case-kicker">Project Details</span>
             <h2 id="case-story-title">The thinking behind the system.</h2>
           </header>
           <div className="case-story__layout">
             <nav className="case-index" aria-label="Case study sections">
               <span>IN THIS PROJECT</span>
               {story.map((section, index) => (
-                <a key={section.id} href={`#${section.id}`}><span>{String(index + 1).padStart(2, "0")}</span>{section.label}</a>
+                <a key={section.id} href={`#${section.id}`}><span>{String(index + 1).padStart(2, "0")}</span>{section.title}</a>
               ))}
             </nav>
             <div className="case-story__sections">
@@ -133,7 +107,7 @@ export function CaseStudyTemplate({ project }: { project: Project }) {
                 <article className="case-story__section" id={section.id} key={section.id}>
                   <span className="case-story__number">{String(index + 1).padStart(2, "0")}</span>
                   <div>
-                    <span className="case-kicker">{section.label}</span>
+                    <span className="case-kicker">{section.title}</span>
                     <h3>{section.title}</h3>
                     {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                     {section.items?.length ? <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul> : null}
@@ -147,7 +121,7 @@ export function CaseStudyTemplate({ project }: { project: Project }) {
 
       <nav className="case-next" aria-label="Next project">
         <Link href={nextProject.caseStudyPath}>
-          <span className="case-kicker">04 / Next project · {String(nextProject.order).padStart(2, "0")}</span>
+          <span className="case-kicker">Next project · {String(nextProject.order).padStart(2, "0")}</span>
           <span className="case-next__name">{nextProject.name}</span>
           <ArrowUpRight className="case-next__arrow" size={32} strokeWidth={1.5} aria-hidden="true" />
           <span className="case-next__line" aria-hidden="true" />

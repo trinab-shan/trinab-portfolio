@@ -262,7 +262,7 @@ export function ProjectsShowcase() {
               >
                 <FolderGit2 size={15} strokeWidth={1.8} aria-hidden="true" />
                 <span>
-                  {activeProject.repositories.length > 1 ? `GitHub · ${repo.label}` : "GitHub"}
+                  {activeProject.repositories.length > 1 ? `View GitHub Repo · ${repo.label}` : "View GitHub Repo"}
                 </span>
                 <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
               </a>

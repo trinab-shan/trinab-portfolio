@@ -2,10 +2,12 @@ import {
   siDocker,
   siFastapi,
   siGit,
+  siGo,
   siNextdotjs,
   siPython,
   siPytorch,
   siReact,
+  siRust,
   siSqlite,
   siTypescript,
 } from "simple-icons";
@@ -13,6 +15,8 @@ import { KeyRound } from "lucide-react";
 
 const TECHNOLOGIES = [
   { name: "Python", icon: siPython },
+  { name: "Go", icon: siGo },
+  { name: "Rust", icon: siRust },
   { name: "PyTorch", icon: siPytorch },
   { name: "FastAPI", icon: siFastapi },
   { name: "React", icon: siReact },
