@@ -34,20 +34,24 @@ export function RepositoryPanel({ project }: { project: Project }) {
         aria-label={`View source on GitHub: ${repositoryPath} (opens in a new tab)`}
         onPointerMove={pointerPosition}
       >
-        <svg className="repo-panel__watermark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d={siGithub.path} />
-        </svg>
-        <div className="repo-panel__topline">
-          <span>PROJECT SOURCE</span>
-          <ArrowUpRight className="repo-panel__arrow" size={30} strokeWidth={1.7} aria-hidden="true" />
+        <div className="repo-panel__content">
+          <div className="repo-panel__topline">
+            <span>PROJECT SOURCE</span>
+            <ArrowUpRight className="repo-panel__arrow" size={30} strokeWidth={1.7} aria-hidden="true" />
+          </div>
+          <div className="repo-panel__identity">
+            <RepositoryMark />
+            <span>{repositoryPath}</span>
+          </div>
+          <span className="repo-panel__action">View source on GitHub</span>
+          <div className="repo-panel__technologies" aria-label="Main technologies">
+            {technologies.map((technology) => <span key={technology}>{technology}</span>)}
+          </div>
         </div>
-        <div className="repo-panel__identity">
-          <RepositoryMark />
-          <span>{repositoryPath}</span>
-        </div>
-        <span className="repo-panel__action">View source on GitHub</span>
-        <div className="repo-panel__technologies" aria-label="Main technologies">
-          {technologies.map((technology) => <span key={technology}>{technology}</span>)}
+        <div className="repo-panel__logo-column" aria-hidden="true">
+          <svg className="repo-panel__watermark" viewBox="0 0 24 24" focusable="false">
+            <path d={siGithub.path} />
+          </svg>
         </div>
       </a>
     );

@@ -23,7 +23,7 @@ export function CaseStudyTemplate({ project }: { project: Project }) {
                 <span className="case-status">{project.status}</span>
                 <span className="case-kicker">{String(project.order).padStart(2, "0")} · {project.domains.join(" / ")}</span>
               </div>
-              <h1 className="case-opening__title">{project.name}</h1>
+              <h1 className={`case-opening__title${project.slug === "ift" || project.slug === "baghewala-digital-twin" ? " case-opening__title--unbroken" : ""}`}>{project.name}</h1>
               <p className="case-opening__subtitle">{project.title}</p>
               <p className="case-opening__description">{project.shortDescription}</p>
               {project.liveDemoUrl ? (

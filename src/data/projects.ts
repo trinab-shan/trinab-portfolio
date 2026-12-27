@@ -447,7 +447,7 @@ const projectRecords = [
       ],
     },
     repositories: [{ label: "dapa_open_plate", url: "https://github.com/dasher06/dapa_open_plate" }],
-    githubUrl: "https://github.com/dataparts/dapa_open_plate",
+    githubUrl: "https://github.com/dasher06/dapa_open_plate",
     images: [],
     caseStudyImage: { label: "Open Plate project overview", path: "/projects/05-open-plate/OpenPlate.png?v=2", width: 946, height: 558 },
     coverImage: null,
