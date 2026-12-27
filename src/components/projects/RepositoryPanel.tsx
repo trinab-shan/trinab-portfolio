@@ -34,6 +34,9 @@ export function RepositoryPanel({ project }: { project: Project }) {
         aria-label={`View source on GitHub: ${repositoryPath} (opens in a new tab)`}
         onPointerMove={pointerPosition}
       >
+        <svg className="repo-panel__watermark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d={siGithub.path} />
+        </svg>
         <div className="repo-panel__topline">
           <span>PROJECT SOURCE</span>
           <ArrowUpRight className="repo-panel__arrow" size={30} strokeWidth={1.7} aria-hidden="true" />
