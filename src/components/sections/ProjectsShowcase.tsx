@@ -1,14 +1,20 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, FolderGit2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
+import { siGithub } from "simple-icons";
 
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/portfolio";
 
 const TOTAL_PROJECTS = projects.length;
+const REPOSITORY_OVERRIDES: Record<string, string> = {
+  "open-locker": "https://github.com/Trinishan/Open_Locker",
+  "open-plate": "https://github.com/dasher06/dapa_open_plate",
+  certiwipe: "https://github.com/dasher06/CertiWipe",
+};
 
 function formatOrder(order: number): string {
   return String(order).padStart(2, "0");
@@ -56,6 +62,7 @@ export function ProjectsShowcase() {
   const didDrag = useRef(false);
 
   const activeProject = projects[activeIndex];
+  const repositoryUrl = REPOSITORY_OVERRIDES[activeProject.slug] ?? activeProject.githubUrl;
 
   const stepCarousel = useCallback((direction: 1 | -1) => {
     setActiveIndex((current) => (current + direction + TOTAL_PROJECTS) % TOTAL_PROJECTS);
@@ -245,28 +252,27 @@ export function ProjectsShowcase() {
           <div className="project-spotlight__actions">
             <Link
               href={activeProject.caseStudyPath}
-              className="glass-action-btn glass-action-btn--gold"
+              className="project-spotlight__button project-spotlight__button--case-study"
             >
               <span>View Case Study</span>
-              <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+              <ArrowRight className="project-spotlight__button-icon" size={15} strokeWidth={2} aria-hidden="true" />
             </Link>
 
-            {activeProject.repositories.map((repo) => (
+            {repositoryUrl ? (
               <a
-                key={repo.url}
-                className="glass-action-btn glass-action-btn--primary"
-                href={repo.url}
+                className="project-spotlight__button project-spotlight__button--github"
+                href={repositoryUrl}
                 target="_blank"
-                rel="noreferrer"
-                aria-label={`${repo.label} on GitHub (opens in a new tab)`}
+                rel="noopener noreferrer"
+                aria-label={`GitHub Repo for ${activeProject.name} (opens in a new tab)`}
               >
-                <FolderGit2 size={15} strokeWidth={1.8} aria-hidden="true" />
-                <span>
-                  {activeProject.repositories.length > 1 ? `GitHub · ${repo.label}` : "GitHub"}
-                </span>
-                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                <svg className="project-spotlight__button-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d={siGithub.path} />
+                </svg>
+                <span>GitHub Repo</span>
+                <ArrowUpRight className="project-spotlight__button-icon" size={14} strokeWidth={2} aria-hidden="true" />
               </a>
-            ))}
+            ) : null}
 
             {activeProject.liveDemoUrl ? (
               <a
