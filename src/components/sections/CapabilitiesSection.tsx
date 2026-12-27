@@ -2,11 +2,13 @@
 
 import {
   siFastapi,
+  siGo,
   siNextdotjs,
   siNodedotjs,
   siPython,
   siPytorch,
   siReact,
+  siRust,
   siTypescript,
 } from "simple-icons";
 import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
@@ -34,14 +36,14 @@ const toolkitCategories: ToolkitCategory[] = [
     id: "backend",
     title: "Backend Engineering",
     description: "Services and the systems around them",
-    primary: [{ name: "FastAPI", icon: siFastapi }, { name: "REST APIs" }, { name: "Node.js", icon: siNodedotjs }],
+    primary: [{ name: "FastAPI", icon: siFastapi }, { name: "REST APIs" }, { name: "Node.js", icon: siNodedotjs }, { name: "Go", icon: siGo }],
     supporting: ["SQLite", "API Architecture"],
   },
   {
     id: "security",
     title: "Security Engineering",
     description: "Reliability, privacy and trust boundaries",
-    primary: [{ name: "Cryptography" }, { name: "Secrets Management" }],
+    primary: [{ name: "Cryptography" }, { name: "Secrets Management" }, { name: "Rust", icon: siRust }],
     supporting: ["Secure API Design"],
   },
   {
@@ -74,9 +76,19 @@ function TechnologyLogo({ icon }: { icon: BrandIcon }) {
 
 function NetworkMap({ category, reduceMotion, onInteraction }: { category: ToolkitCategory; reduceMotion: boolean; onInteraction: () => void }) {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+  const primaryLayout = category.id === "backend"
+    ? [{ x: 20, y: 25 }, { x: 80, y: 25 }, { x: 20, y: 75 }, { x: 80, y: 75 }]
+    : category.id === "security"
+      ? [{ x: 18, y: 22 }, { x: 82, y: 22 }, { x: 50, y: 82 }]
+      : primaryPositions;
+  const supportingLayout = category.id === "backend"
+    ? [{ x: 50, y: 9 }, { x: 50, y: 91 }]
+    : category.id === "security"
+      ? [{ x: 50, y: 9 }]
+      : supportingPositions;
   const nodes = [
-    ...category.primary.map((node, index) => ({ ...node, type: "primary" as const, point: primaryPositions[index] })),
-    ...category.supporting.map((name, index) => ({ name, icon: undefined, type: "supporting" as const, point: supportingPositions[index] })),
+    ...category.primary.map((node, index) => ({ ...node, type: "primary" as const, point: primaryLayout[index] })),
+    ...category.supporting.map((name, index) => ({ name, icon: undefined, type: "supporting" as const, point: supportingLayout[index] })),
   ];
 
   return (

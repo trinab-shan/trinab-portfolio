@@ -1,6 +1,8 @@
 export type ProjectMedia = {
   label: string;
   path: string;
+  width?: number;
+  height?: number;
 };
 
 export type ProjectStatus =
@@ -29,6 +31,7 @@ export type Project = {
   title: string;
   status: ProjectStatus;
   shortDescription: string;
+  homeDescription: string;
   description: string;
   problem: string;
   whyItMatters: string;
@@ -47,6 +50,7 @@ export type Project = {
   }[];
   githubUrl: string | null;
   images: readonly ProjectMedia[];
+  caseStudyImage?: ProjectMedia;
   coverImage: string | null;
   additionalMedia: readonly ProjectMedia[];
   caseStudyPath: `/work/${string}`;

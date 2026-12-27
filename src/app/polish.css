@@ -823,6 +823,15 @@ html::-webkit-scrollbar-corner { background: transparent; }
 .case-visual__surface { width: 100%; margin-inline: auto; overflow: hidden; border-radius: clamp(28px, 5vw, 76px); background: var(--bg-coffee); color: var(--coffee-ivory); }
 .case-visual__inner { width: min(calc(100% - clamp(2rem, 8vw, 9rem)), 1500px); margin-inline: auto; padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem); }
 .case-visual .case-kicker { color: var(--coffee-gold); }
+.case-visual__product-image { box-sizing: border-box; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 12px solid var(--bg-coffee); border-radius: clamp(28px, 5vw, 76px); background: transparent; cursor: zoom-in; }
+.case-visual__product-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.case-visual__product-image:focus-visible, .case-image-dialog__close:focus-visible { outline: 2px solid var(--coffee-gold); outline-offset: 3px; }
+.case-image-dialog { position: fixed; inset: 0; display: grid; width: 100vw; max-width: none; height: 100vh; max-height: none; place-items: center; margin: 0; padding: 3.5rem 1rem 1rem; overflow: hidden; border: 0; background: rgb(20 15 11 / 96%); color: var(--coffee-ivory); }
+.case-image-dialog:not([open]) { display: none; }
+.case-image-dialog::backdrop { background: rgb(20 15 11 / 96%); }
+.case-image-dialog img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.case-image-dialog__close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 1; display: inline-flex; min-height: 44px; align-items: center; gap: 0.65rem; padding: 0.55rem 0.9rem; border: 1px solid rgb(196 163 91 / 42%); border-radius: 999px; background: #211811; color: var(--coffee-ivory); font: inherit; cursor: pointer; }
+.case-image-dialog__close span { color: var(--coffee-gold); font-size: 1.35rem; line-height: 1; }
 .case-signal { position: relative; min-height: clamp(20rem, 49vw, 43rem); margin-top: 1.5rem; overflow: hidden; border: 1px solid rgb(196 163 91 / 22%); background: radial-gradient(ellipse at center, rgb(196 163 91 / 8%), transparent 61%), #201711; }
 .case-signal__drawing { position: absolute; inset: 0; width: 100%; height: 100%; }
 .case-signal__line { fill: none; stroke: rgb(196 163 91 / 42%); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
@@ -893,6 +902,8 @@ html::-webkit-scrollbar-corner { background: transparent; }
   .case-visual { padding-inline: 0.45rem; }
   .case-visual__surface { border-radius: 26px; }
   .case-visual__inner { width: calc(100% - 2rem); }
+  .case-visual__product-image { aspect-ratio: auto; border-width: 10px; border-radius: 26px; }
+  .case-visual__product-image img { width: 100%; height: auto; object-fit: contain; }
   .case-signal { min-height: 25rem; }
   .case-signal__techs { top: 1rem; right: 0.75rem; max-width: 57%; gap: 0.35rem; }
   .case-signal__techs span { padding: 0.32rem 0.45rem; font-size: 0.62rem; }

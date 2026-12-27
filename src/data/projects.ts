@@ -10,6 +10,8 @@ const projectRecords = [
     status: "Prototype",
     shortDescription:
       "A research and medical-education prototype for brain MRI classification, suspected-lesion segmentation, explainability, and 3D visualization.",
+    homeDescription:
+      "A research and medical-education prototype for brain MRI classification, suspected-lesion segmentation, explainability, and 3D visualization.",
     description:
       "A research and medical-education prototype for brain MRI classification, suspected-lesion segmentation, explainability, and 3D visualization.",
     problem:
@@ -64,9 +66,10 @@ const projectRecords = [
       ],
     },
     githubUrl: "https://github.com/Trinishan/NEXERA.ai",
-    repositories: [{ label: "NEXERA.ai", url: "https://github.com/Trinishan/NEXERA.ai" }],
-    images: [{ label: "NEXERA.ai project overview", path: "/projects/01-nexera/NEXERA.ai.png?v=2" }],
-    coverImage: "/projects/01-nexera/NEXERA.ai.png?v=2",
+    repositories: [],
+    images: [],
+    caseStudyImage: { label: "NEXERA.ai product", path: "/projects/01-nexera/Product.png?v=2", width: 1558, height: 822 },
+    coverImage: null,
     additionalMedia: [],
     caseStudyPath: "/work/nexera",
     liveDemoUrl: null,
@@ -82,6 +85,8 @@ const projectRecords = [
     status: "Active Development",
     shortDescription:
       "A secrets management platform that gives one interface to OpenBao and AWS Secrets Manager.",
+    homeDescription:
+      "A multi-part secrets-management project combining a typed TypeScript SDK, an OpenBao-backed FastAPI broker, and a Dockerized dashboard platform.",
     description:
       "A multi-part secrets-management project combining a typed TypeScript SDK, an OpenBao-backed FastAPI broker, and a Dockerized dashboard platform.",
     problem:
@@ -155,10 +160,14 @@ const projectRecords = [
         "Scoped JWT RBAC, lease TTLs, and memory-only CLI injector.",
       ],
     },
-    repositories: [{ label: "Open-Locker-Service", url: "https://github.com/Trinishan/Open-Locker-Service" }],
+    repositories: [
+      { label: "Open_Locker", url: "https://github.com/Trinishan/Open_Locker" },
+      { label: "Open-Locker-Service", url: "https://github.com/Trinishan/Open-Locker-Service" },
+    ],
     githubUrl: "https://github.com/Trinishan/Open-Locker-Service",
-    images: [{ label: "Open Locker project overview", path: "/projects/02-open-locker/Open Locker.png?v=2" }],
-    coverImage: "/projects/02-open-locker/Open Locker.png?v=2",
+    images: [],
+    caseStudyImage: { label: "Open Locker project overview", path: "/projects/02-open-locker/Open Locker.png?v=2", width: 1672, height: 941 },
+    coverImage: null,
     additionalMedia: [],
     caseStudyPath: "/work/open-locker",
     liveDemoUrl: null,
@@ -174,6 +183,8 @@ const projectRecords = [
     status: "In Development",
     shortDescription:
       "A Next.js website and secure application backend for a film institute.",
+    homeDescription:
+      "An institutional web and preliminary-enquiry platform with server-side data access, layered request protections, and an automated local QA baseline.",
     description:
       "An institutional web and preliminary-enquiry platform with server-side data access, layered request protections, and an automated local QA baseline.",
     problem:
@@ -255,9 +266,10 @@ const projectRecords = [
       ],
     },
     githubUrl: "https://github.com/dasher06/Cineatelier",
-    repositories: [{ label: "Cineatelier", url: "https://github.com/dasher06/Cineatelier" }],
-    images: [{ label: "Institute of Film Technology platform overview", path: "/projects/03-ift-platform/IFT.png?v=2" }],
-    coverImage: "/projects/03-ift-platform/IFT.png?v=2",
+    repositories: [],
+    images: [],
+    caseStudyImage: { label: "Institute of Film Technology platform overview", path: "/projects/03-ift-platform/IFT.png?v=2", width: 1302, height: 863 },
+    coverImage: null,
     additionalMedia: [],
     caseStudyPath: "/work/ift",
     liveDemoUrl: null,
@@ -273,6 +285,8 @@ const projectRecords = [
     status: "Prototype",
     shortDescription:
       "A digital twin prototype for optimising steam stimulation and rod pump operations in heavy oil wells.",
+    homeDescription:
+      "A prototype well-to-surface modeling pipeline connecting thermal, production, pump-mechanics, failure-classification, and constrained-optimization models.",
     description:
       "A prototype well-to-surface modeling pipeline connecting thermal, production, pump-mechanics, failure-classification, and constrained-optimization models.",
     problem:
@@ -338,9 +352,10 @@ const projectRecords = [
       ],
     },
     githubUrl: "https://github.com/dasher06/10_Baghewala_Digital_Twin",
-    repositories: [{ label: "Baghewala Digital Twin", url: "https://github.com/dasher06/10_Baghewala_Digital_Twin" }],
-    images: [{ label: "Baghewala Digital Twin project overview", path: "/projects/04-baghewala-twin/Baghewala Digital Twin.png?v=2" }],
-    coverImage: "/projects/04-baghewala-twin/Baghewala Digital Twin.png?v=2",
+    repositories: [],
+    images: [],
+    caseStudyImage: { label: "Baghewala Digital Twin project overview", path: "/projects/04-baghewala-twin/Baghewala Digital Twin.png?v=2", width: 1315, height: 677 },
+    coverImage: null,
     additionalMedia: [],
     caseStudyPath: "/work/baghewala-digital-twin",
     liveDemoUrl: null,
@@ -356,6 +371,8 @@ const projectRecords = [
     status: "Active Development",
     shortDescription:
       "A REST API and web interface that turns plain file descriptions into consistent, traceable filenames.",
+    homeDescription:
+      "A developer tool that turns descriptions into structured, traceable filenames and persists them through versioned API endpoints.",
     description:
       "A developer tool that turns descriptions into structured, traceable filenames and persists them through versioned API endpoints.",
     problem:
@@ -429,10 +446,11 @@ const projectRecords = [
         "SHA-256 fingerprints, OpenAPI 3.1 documentation, and SQLite FTS5 search.",
       ],
     },
-    repositories: [{ label: "dapa_open_plate", url: "https://github.com/dataparts/dapa_open_plate" }],
+    repositories: [{ label: "dapa_open_plate", url: "https://github.com/dasher06/dapa_open_plate" }],
     githubUrl: "https://github.com/dataparts/dapa_open_plate",
-    images: [{ label: "Open Plate project overview", path: "/projects/05-open-plate/OpenPlate.png?v=2" }],
-    coverImage: "/projects/05-open-plate/OpenPlate.png?v=2",
+    images: [],
+    caseStudyImage: { label: "Open Plate project overview", path: "/projects/05-open-plate/OpenPlate.png?v=2", width: 946, height: 558 },
+    coverImage: null,
     additionalMedia: [],
     caseStudyPath: "/work/open-plate",
     liveDemoUrl: null,
@@ -448,6 +466,8 @@ const projectRecords = [
     status: "Active Development",
     shortDescription:
       "A Windows data erasure tool that issues a digitally signed certificate for every wipe.",
+    homeDescription:
+      "A Windows desktop utility combining an Electron interface, Python workflow, secure-delete integration, and signed PDF reporting.",
     description:
       "A Windows desktop utility combining an Electron interface, Python workflow, secure-delete integration, and signed PDF reporting.",
     problem:
@@ -519,10 +539,11 @@ const projectRecords = [
         "NIST SP 800-88 mode, cross-platform backends, and hardened Electron IPC.",
       ],
     },
-    repositories: [{ label: "6__CertiWipe", url: "https://github.com/dasher06/6__CertiWipe" }],
+    repositories: [{ label: "CertiWipe", url: "https://github.com/dasher06/CertiWipe" }],
     githubUrl: "https://github.com/dasher06/6__CertiWipe",
-    images: [{ label: "CertiWipe project overview", path: "/projects/06-certiwipe/CertiWipe.png?v=2" }],
-    coverImage: "/projects/06-certiwipe/CertiWipe.png?v=2",
+    images: [],
+    caseStudyImage: { label: "CertiWipe project overview", path: "/projects/06-certiwipe/CertiWipe.png?v=2", width: 1435, height: 691 },
+    coverImage: null,
     additionalMedia: [],
     caseStudyPath: "/work/certiwipe",
     liveDemoUrl: null,

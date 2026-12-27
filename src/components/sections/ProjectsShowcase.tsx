@@ -224,7 +224,7 @@ export function ProjectsShowcase() {
             <span className="project-spotlight__status">{activeProject.status}</span>
           </div>
 
-          <p className="project-spotlight__desc">{activeProject.shortDescription}</p>
+          <p className="project-spotlight__desc">{activeProject.homeDescription}</p>
 
           <div className="project-spotlight__meta">
             <div className="project-spotlight__role">
@@ -262,7 +262,7 @@ export function ProjectsShowcase() {
               >
                 <FolderGit2 size={15} strokeWidth={1.8} aria-hidden="true" />
                 <span>
-                  {activeProject.repositories.length > 1 ? `View GitHub Repo · ${repo.label}` : "View GitHub Repo"}
+                  {activeProject.repositories.length > 1 ? `GitHub · ${repo.label}` : "GitHub"}
                 </span>
                 <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
               </a>
