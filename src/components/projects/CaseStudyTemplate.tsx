@@ -62,7 +62,7 @@ export function CaseStudyTemplate({ project }: { project: Project }) {
                     <span className="case-kicker">{section.title}</span>
                     <h3>{section.title}</h3>
                     {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                    {section.items?.length ? <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul> : null}
+                    {section.items?.length ? (section.ordered ? <ol>{section.items.map((item) => <li key={item}>{item}</li>)}</ol> : <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>) : null}
                   </div>
                 </article>
               ))}

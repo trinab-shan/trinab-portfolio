@@ -11,9 +11,9 @@ import type { Project } from "@/types/portfolio";
 
 const TOTAL_PROJECTS = projects.length;
 const REPOSITORY_OVERRIDES: Record<string, string> = {
-  "open-locker": "https://github.com/Trinishan/Open_Locker",
-  "open-plate": "https://github.com/dasher06/dapa_open_plate",
-  certiwipe: "https://github.com/dasher06/CertiWipe",
+  "open-locker": "https://github.com/trinab-shan/Open_Locker",
+  "open-plate": "https://github.com/trinab-shan/dapa_open_plate",
+  certiwipe: "https://github.com/trinab-shan/CertiWipe",
 };
 
 function formatOrder(order: number): string {
@@ -193,7 +193,7 @@ export function ProjectsShowcase() {
                   </div>
 
                   <div className="wave-card__bottom">
-                    <span className="wave-card__domain">{project.domains[0]}</span>
+                    <span className="wave-card__domain">{project.domains.join(" · ")}</span>
                     <h3 className="wave-card__title">{project.name}</h3>
                   </div>
                 </div>

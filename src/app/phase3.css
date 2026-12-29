@@ -393,6 +393,7 @@
 
 .wave-card__img {
   object-fit: cover;
+  object-position: top;
 }
 
 .wave-card__glass-overlay {

@@ -21,8 +21,9 @@ export function Hero() {
             src={profile.portrait}
             alt=""
             fill
+            unoptimized
             priority
-            sizes="(max-width: 720px) 145vw, (max-width: 1050px) 92vw, 1140px"
+            sizes="(max-width: 390px) 148vw, (max-width: 720px) 579px, (max-width: 765px) 94vw, (max-width: 1050px) 718px, (max-width: 1486px) 72vw, 1070px"
           />
         </div>
 
@@ -58,7 +59,7 @@ export function Hero() {
         <h1 className="hero-title" id="hero-title">
           <span className="hero-title__role-top">AI/ML &amp; Secure Systems</span>
           <span className="hero-title__role-bottom">ENGINEER</span>
-          <span className="hero-title__supporting">Building intelligent systems, secure infrastructure and software that solves real-world problems.</span>
+          <span className="hero-title__supporting">Designing, building, testing and debugging intelligent systems and secure software infrastructure to solve real-world engineering challenges.</span>
         </h1>
       </div>
     </section>

@@ -47,8 +47,8 @@
 }
 
 .technology-ticker-mask--outside {
-  -webkit-mask-image: linear-gradient(#fff 0 0), var(--hero-portrait, url("/portrait/trinab-cutout.png"));
-  mask-image: linear-gradient(#fff 0 0), var(--hero-portrait, url("/portrait/trinab-cutout.png"));
+  -webkit-mask-image: linear-gradient(#fff 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
+  mask-image: linear-gradient(#fff 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
   -webkit-mask-position: center, center bottom;
   mask-position: center, center bottom;
   -webkit-mask-size: 100% 100%, var(--portrait-width) auto;
@@ -60,8 +60,8 @@
 }
 
 .technology-ticker-mask--portrait {
-  -webkit-mask-image: var(--hero-portrait, url("/portrait/trinab-cutout.png"));
-  mask-image: var(--hero-portrait, url("/portrait/trinab-cutout.png"));
+  -webkit-mask-image: var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
+  mask-image: var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
   -webkit-mask-position: center bottom;
   mask-position: center bottom;
   -webkit-mask-size: var(--portrait-width) auto;
@@ -899,7 +899,7 @@ html::-webkit-scrollbar-corner { background: transparent; }
 .case-story__section h3 { margin: 0.45rem 0 1.15rem; font-size: clamp(1.65rem, 3.2vw, 3.2rem); font-weight: 800; letter-spacing: -0.055em; line-height: 1; }
 .case-story__section p, .case-story__section li { max-width: 72ch; color: var(--text-secondary); font-size: clamp(0.95rem, 1.1vw, 1.08rem); line-height: 1.75; }
 .case-story__section p { margin: 0.6rem 0 0; }
-.case-story__section ul { display: grid; gap: 0.7rem; margin: 0; padding-left: 1.2rem; }
+.case-story__section ul, .case-story__section ol { display: grid; gap: 0.7rem; margin: 0; padding-left: 1.2rem; }
 .case-story__section li::marker { color: var(--accent-gold); }
 
 .case-next { padding: 0 clamp(0.5rem, 2vw, 2rem) clamp(3rem, 6vw, 6rem); background: var(--bg-canvas); }
@@ -1002,4 +1002,81 @@ html::-webkit-scrollbar-corner { background: transparent; }
   .technology-ticker {
     top: calc(46svh + clamp(2.5rem, 5.9vw, 6.125rem) + clamp(0.75rem, 1.5vh, 1.25rem));
   }
+}
+
+/* Slightly enlarge the primary navigation and hero social links. */
+.site-nav__brand {
+  min-height: 47px;
+  padding: 0.554rem 1.36rem;
+  font-size: 0.806rem;
+}
+
+.site-nav { min-height: 47px; }
+
+.site-nav__desktop {
+  min-height: 47px;
+  padding: 0.252rem 0.353rem;
+  gap: 0.353rem;
+}
+
+.site-nav__mid-links { gap: 0.151rem; }
+.site-nav__actions { gap: 0.252rem; }
+
+.site-nav__link,
+.site-nav__resume,
+.site-nav__contact {
+  gap: 0.423rem;
+  padding: 0.524rem 1.058rem;
+  font-size: 0.787rem;
+}
+
+.hero-social { gap: 0.605rem; }
+
+.hero-social a {
+  min-height: 42px;
+  gap: 0.605rem;
+  padding: 0.585rem 1.26rem;
+  font-size: 0.887rem;
+}
+
+.hero-social svg { width: 17px; height: 17px; }
+
+@media (max-width: 1050px) and (min-width: 721px) {
+  .site-nav { min-height: 41px; }
+  .site-nav { gap: 0.4rem; }
+  .site-nav__brand { min-height: 40px; padding: 0.423rem 0.891rem; font-size: 0.617rem; }
+  .site-nav__desktop { min-height: 40px; padding: 0.189rem 0.234rem; gap: 0.12rem; }
+  .site-nav__mid-links { gap: 0.08rem; }
+  .site-nav__actions { gap: 0.12rem; }
+  .site-nav__link,
+  .site-nav__resume,
+  .site-nav__contact { gap: 0.306rem; padding: 0.378rem 0.432rem; font-size: 0.522rem; }
+  .hero-social { gap: 0.55rem; }
+  .hero-social a { min-height: 40px; gap: 0.55rem; padding: 0.552rem 1.206rem; font-size: 0.846rem; }
+  .hero-social svg { width: 16px; height: 16px; }
+}
+
+@media (max-width: 720px) {
+  .site-nav { min-height: 41px; }
+  .site-nav__brand { min-height: 40px; padding: 0.423rem 0.954rem; font-size: 0.692rem; }
+  .site-nav__menu-toggle { width: 40px; height: 40px; }
+  .hero-social { gap: 0.25rem; }
+  .hero-social a { min-height: 37px; gap: 0.477rem; padding: 0.477rem 0.792rem; font-size: 0.729rem; }
+  .hero-social svg { width: 14px; height: 14px; }
+}
+
+@media (max-width: 390px) {
+  .site-nav__brand { min-height: 39px; padding-inline: 0.828rem; font-size: 0.666rem; }
+  .site-nav__menu-toggle { width: 39px; height: 39px; }
+  .hero-social { gap: 0.234rem; }
+  .hero-social a { min-height: 35px; gap: 0.432rem; padding: 0.459rem 0.648rem; font-size: 0.603rem; }
+  .hero-social svg { width: 13.5px; height: 13.5px; }
+}
+
+@media (min-width: 721px) {
+  .hero-social { transform: translateX(-1vw); }
+}
+
+@media (max-width: 1050px) and (min-width: 721px) {
+  .hero-social { transform: translateX(-2vw); }
 }

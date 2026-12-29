@@ -151,7 +151,7 @@
 /* Full-screen Hero */
 
 .hero {
-  --portrait-width: clamp(820px, min(114vw, 182svh), 1700px);
+  --portrait-width: clamp(516px, min(71.8vw, 114.6svh), 1070px);
   --portrait-bottom: -65px;
   position: relative;
   width: 100%;
@@ -226,7 +226,7 @@
   bottom: var(--portrait-bottom);
   left: 50%;
   width: var(--portrait-width);
-  aspect-ratio: 1535 / 920;
+  aspect-ratio: 1 / 1;
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -461,7 +461,7 @@
   }
 
   .hero {
-    --portrait-width: min(148vw, 1140px);
+    --portrait-width: min(93.2vw, 718px);
     --portrait-bottom: -40px;
   }
 
@@ -582,7 +582,7 @@
   }
 
   .hero {
-    --portrait-width: min(235vw, 920px);
+    --portrait-width: min(148vw, 579px);
     --portrait-bottom: -25px;
     min-height: 580px;
   }
@@ -649,7 +649,7 @@
 
 @media (max-width: 390px) {
   .hero {
-    --portrait-width: min(235vw, 900px);
+    --portrait-width: min(148vw, 567px);
     --portrait-bottom: -25px;
   }
 

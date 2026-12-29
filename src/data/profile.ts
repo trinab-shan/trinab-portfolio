@@ -11,10 +11,10 @@ export const profile = {
   },
   location: "Chennai, India",
   email: "trinabshan06@gmail.com",
-  github: "https://github.com/dasher06",
+  github: "https://github.com/trinab-shan",
   linkedin: "https://www.linkedin.com/in/trinab-shan-2a43653b6/",
   resume: "/resume/Trinab_Shan_Resume.pdf",
-  portrait: "/portrait/trinab-cutout.png",
+  portrait: "/portrait/trinab-cutout-3.png",
 } as const;
 
 export type Profile = typeof profile;

@@ -5,7 +5,7 @@ const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 export const SITE_URL = (
   rawSiteUrl && /^https?:\/\//.test(rawSiteUrl)
     ? rawSiteUrl
-    : "https://trinabshan.vercel.app"
+    : "https://trinab-shan.com"
 ).replace(/\/+$/, "");
 
 export const siteMetadata = {

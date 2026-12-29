@@ -8,6 +8,9 @@ export type ProjectMedia = {
 export type ProjectStatus =
   | "In Development"
   | "Prototype"
+  | "Working Prototype"
+  | "SIH Prototype"
+  | "Proof of Concept"
   | "Active Development"
   | "Completed";
 

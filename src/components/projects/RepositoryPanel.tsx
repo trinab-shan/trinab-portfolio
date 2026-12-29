@@ -22,7 +22,7 @@ function RepositoryMark() {
 export function RepositoryPanel({ project }: { project: Project }) {
   const repositoryUrl = project.githubUrl ?? project.repositories[0]?.url ?? null;
   const repositoryPath = repositoryUrl ? new URL(repositoryUrl).pathname.replace(/^\//, "") : null;
-  const technologies = project.technologyStack.slice(0, 4);
+  const technologies = project.technologies.slice(0, 4);
 
   if (repositoryUrl && repositoryPath) {
     return (
