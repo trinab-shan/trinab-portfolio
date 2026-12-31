@@ -763,7 +763,7 @@
 @media (min-width: 768px) and (max-width: 1050px) {
   .focus-item {
     grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr);
-    column-gap: clamp(1.5rem, 2.2vw, 1.75rem);
+    column-gap: clamp(2.5rem, 4.5vw, 3.125rem);
   }
 
   .focus-item > div { min-width: 0; }
