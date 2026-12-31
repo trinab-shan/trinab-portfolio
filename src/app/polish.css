@@ -47,8 +47,8 @@
 }
 
 .technology-ticker-mask--outside {
-  -webkit-mask-image: linear-gradient(#fff 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
-  mask-image: linear-gradient(#fff 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
+  -webkit-mask-image: linear-gradient(#fff 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-4.png"));
+  mask-image: linear-gradient(#fff 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-4.png"));
   -webkit-mask-position: center, center bottom;
   mask-position: center, center bottom;
   -webkit-mask-size: 100% 100%, var(--portrait-width) auto;
@@ -60,8 +60,8 @@
 }
 
 .technology-ticker-mask--portrait {
-  -webkit-mask-image: var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
-  mask-image: var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
+  -webkit-mask-image: var(--hero-portrait, url("/portrait/trinab-cutout-4.png"));
+  mask-image: var(--hero-portrait, url("/portrait/trinab-cutout-4.png"));
   -webkit-mask-position: center bottom;
   mask-position: center bottom;
   -webkit-mask-size: var(--portrait-width) auto;

@@ -14,7 +14,7 @@ export const profile = {
   github: "https://github.com/trinab-shan",
   linkedin: "https://www.linkedin.com/in/trinab-shan-2a43653b6/",
   resume: "/resume/Trinab_Shan_Resume.pdf",
-  portrait: "/portrait/trinab-cutout-3.png",
+  portrait: "/portrait/trinab-cutout-4.png",
 } as const;
 
 export type Profile = typeof profile;

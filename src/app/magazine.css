@@ -688,8 +688,8 @@
   clip-path: inset(var(--technology-ticker-top) 0 calc(100% - var(--technology-ticker-top) - var(--technology-ticker-height)) 0);
   content: "";
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
-  mask-image: linear-gradient(#000 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-3.png"));
+  -webkit-mask-image: linear-gradient(#000 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-4.png"));
+  mask-image: linear-gradient(#000 0 0), var(--hero-portrait, url("/portrait/trinab-cutout-4.png"));
   -webkit-mask-position: center, center bottom;
   mask-position: center, center bottom;
   -webkit-mask-size: 100% 100%, var(--portrait-width) auto;
