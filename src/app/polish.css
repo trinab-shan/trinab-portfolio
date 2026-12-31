@@ -1008,9 +1008,9 @@ html::-webkit-scrollbar-corner { background: transparent; }
 
 /* Slightly enlarge the primary navigation and hero social links. */
 .site-nav__brand {
-  width: 47px;
-  height: 47px;
   min-height: 47px;
+  padding: 0.554rem 1.36rem;
+  font-size: 0.806rem;
 }
 
 .site-nav { min-height: 47px; }
@@ -1046,7 +1046,7 @@ html::-webkit-scrollbar-corner { background: transparent; }
 @media (max-width: 1050px) and (min-width: 721px) {
   .site-nav { min-height: 41px; }
   .site-nav { gap: 0.4rem; }
-  .site-nav__brand { width: 40px; height: 40px; min-height: 40px; padding: 0; }
+  .site-nav__brand { min-height: 40px; padding: 0.423rem 0.891rem; font-size: 0.617rem; }
   .site-nav__desktop { min-height: 40px; padding: 0.189rem 0.234rem; gap: 0.12rem; }
   .site-nav__mid-links { gap: 0.08rem; }
   .site-nav__actions { gap: 0.12rem; }
@@ -1060,7 +1060,7 @@ html::-webkit-scrollbar-corner { background: transparent; }
 
 @media (max-width: 720px) {
   .site-nav { min-height: 41px; }
-  .site-nav__brand { width: 40px; height: 40px; min-height: 40px; padding: 0; }
+  .site-nav__brand { min-height: 40px; padding: 0.423rem 0.954rem; font-size: 0.692rem; }
   .site-nav__menu-toggle { width: 40px; height: 40px; }
   .hero-social { gap: 0.25rem; }
   .hero-social a { min-height: 37px; gap: 0.477rem; padding: 0.477rem 0.792rem; font-size: 0.729rem; }
@@ -1068,7 +1068,7 @@ html::-webkit-scrollbar-corner { background: transparent; }
 }
 
 @media (max-width: 390px) {
-  .site-nav__brand { width: 39px; height: 39px; min-height: 39px; padding: 0; }
+  .site-nav__brand { min-height: 39px; padding-inline: 0.828rem; font-size: 0.666rem; }
   .site-nav__menu-toggle { width: 39px; height: 39px; }
   .hero-social { gap: 0.234rem; }
   .hero-social a { min-height: 35px; gap: 0.432rem; padding: 0.459rem 0.648rem; font-size: 0.603rem; }

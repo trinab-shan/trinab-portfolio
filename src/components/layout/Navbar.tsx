@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowDownToLine, Menu, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -47,7 +46,7 @@ export function Navbar() {
     <header className={`site-header${isScrolled ? " site-header--scrolled" : ""}`}>
       <nav className="site-nav" aria-label="Main navigation">
         <Link className="site-nav__brand" href="/" aria-label="Trinab Shan home" onClick={closeMenu}>
-          <Image src="/brand/ts-monogram.png" width={406} height={382} alt="" priority />
+          <span aria-hidden="true">©</span> TRINAB SHAN
         </Link>
 
         <div className="site-nav__desktop">
