@@ -760,6 +760,15 @@
   .vault-feature { grid-template-columns: minmax(0, 1.3fr) minmax(14rem, 0.8fr); }
 }
 
+@media (min-width: 768px) and (max-width: 1050px) {
+  .focus-item {
+    grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 2vw, 1.5rem);
+  }
+
+  .focus-item > div { min-width: 0; }
+}
+
 @media (max-width: 767px) {
   .chapter-shell,
   .projects-gallery__inner,
